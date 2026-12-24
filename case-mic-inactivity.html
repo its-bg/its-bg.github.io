@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking microphone inactivity for uninterrupted dictation · Naveen Kumar BG</title>
+<meta name="description" content="How I questioned a brief and redesigned Spectra's mic inactivity logic so radiologists can dictate without the mic switching off mid-report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
+<link rel="stylesheet" href="assets/site.css?v=30">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Naveen Kumar BG, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="M12.6 31V17l9 14V17M26.2 17v14M26.2 17h4.3a3.5 3.5 0 0 1 0 7h-4.3M26.2 24h4.9a3.5 3.5 0 0 1 0 7h-4.9"/></svg></a>
+    <div class="links">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="ai-workflow.html">AI Workflow</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="actions">
+      <a class="ext" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="resume" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener" aria-label="View resume"><span>Resume</span><i class="ra" aria-hidden="true">↗</i></a>
+      <button class="toggle sound" id="sound" aria-label="Play background music" aria-pressed="false" title="Play music">
+        <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="toggle" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="page-head">
+    <a class="back rv" href="work.html">← All work</a>
+    <div class="top mono rv"><span class="chip">Augnito.ai</span></div>
+    <h1 data-split>Rethinking microphone inactivity for uninterrupted dictation</h1>
+    <p class="lede-lg rv">Redefining Spectra’s microphone inactivity timeout, so radiologists can dictate without the mic switching off mid-report.</p>
+  </header>
+
+  <dl class="case-meta rv">
+    <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
+    <div><dt>Company</dt><dd>Augnito.ai</dd></div>
+    <div><dt>Worked with</dt><dd>CSMs, an ML developer, speech and backend engineers</dd></div>
+    <div><dt>Product</dt><dd>Augnito Spectra</dd></div>
+  </dl>
+
+  <figure class="fig hero-fig rv"><img src="assets/cases/mic/hero.png" alt="A radiologist's dual-monitor setup with Spectra on one screen and scans on the others" loading="eager"></figure>
+
+  <section class="story rv">
+    <span class="label mono">// At a glance</span>
+    <div class="prose">
+      <p><strong>Problem:</strong> Spectra was switching off the mic while radiologists were still dictating, because it treated dictation without punctuation as inactivity. Doctors lost parts of their reports without noticing.</p>
+      <p><strong>What I did:</strong> The brief asked for a setting to change the auto-off time. I questioned it, ran discovery calls with CSMs, worked with the ML developer to understand the logic, listened to doctors’ recordings and ran my own experiments, then designed new logic to tell real dictation from background noise.</p>
+      <p><strong>Result:</strong> Complaints about the mic switching off mid-dictation dropped sharply after launch.</p>
+      <div class="outcomes"><div><b>7</b><span>CSMs interviewed in 1:1 discovery calls</span></div><div><b>5</b><span>doctors’ recordings analysed</span></div><div><b>1</b><span>new rule: punctuation plus confidence score</span></div></div>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Context</span>
+    <div class="prose">
+      <h4>What is Augnito?</h4>
+      <p>An AI-driven speech-to-text startup offering enterprise-grade clinical documentation solutions.</p>
+      <h4>What is Augnito Spectra?</h4>
+      <p>A product of Augnito that lets clinicians dictate reports instead of typing them.</p>
+      <h4>How radiologists work</h4>
+      <ul>
+        <li>Radiologists use Augnito Spectra for reporting, with a dual-monitor setup.</li>
+        <li>One monitor is used to read DICOM images.</li>
+        <li>The other captures dictation in Augnito Spectra and is also used for regular day-to-day work.</li>
+      </ul>
+    </div>
+    <figure class="fig"><img src="assets/cases/mic/context.png" alt="A radiologist dictating while reading scans on a second monitor" loading="lazy"></figure>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// The problem</span>
+    <div class="prose">
+      <h3>A surprising notification for doctors who were actively dictating</h3>
+      <p>Spectra showed a “Switch off Augnito Mic” popup, marking some users as inactive, and turned off the mic even while they were actively dictating. Because users didn’t notice the mic had turned off, parts of their dictation were lost, which hurt their dictation experience.</p>
+    </div>
+    <figure class="fig narrow shadow-pad"><img src="assets/cases/mic/popup.png?v=2" alt="The Switch off Augnito Mic popup with a Keep Mic On button" loading="lazy"></figure>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// How it surfaced</span>
+    <div class="prose">
+      <p>Several users raised this with CSMs during general feedback sessions, and the CSMs escalated it to the product team.</p>
+      <h4>The brief from the Product team</h4>
+      <p>Add an option to configure the mic auto-off time, so doctors can set it to their preference. Some doctors wanted the mic to turn off after 10 minutes instead of the current 5.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Questioning the brief</span>
+    <div class="prose">
+      <h3>Would a longer timer actually fix it?</h3>
+      <p>When this reached the design team, we discussed it in our weekly catch-up. We felt the brief might not be accurate, and that complaints could continue if we only let users configure the time limit.</p>
+      <p class="note">So I set out to understand why this feature exists, what exactly the problem is, and what users actually need.</p>
+      <h4>Why the feature exists</h4>
+      <p>To reduce cloud costs, auto-off prevents Spectra from storing unnecessary audio recordings. So the mic has to turn off at some point; the question was when.</p>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="story rv">
+    <span class="label mono">// Research 01</span>
+    <div class="prose">
+      <h3>Problem discovery with CSMs</h3>
+      <p>To uncover the underlying problem, I listed my questions and scheduled 1:1 discovery calls with our CSMs.</p>
+    </div>
+    <figure class="fig span"><img src="assets/cases/mic/questions.png" alt="Notes from 1:1 discovery calls with seven CSMs" loading="lazy"><figcaption>Notes from the discovery calls. Names are blurred.</figcaption></figure>
+    <div class="prose">
+      <h4>Insights from the discovery calls</h4>
+      <ul>
+        <li>Only radiologists had raised this issue, both new and long-term users.</li>
+        <li>Radiologists dictate on a dual-monitor setup: DICOM images on one screen, Spectra and their regular work on the other.</li>
+        <li>They don’t use punctuation; they dictate in a free flow.</li>
+        <li>Analysing critical DICOM images takes time, so they dictate only one or two lines a minute.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Research 02</span>
+    <div class="prose">
+      <h3>Understanding the logic with the tech team</h3>
+      <p>The ML developer helped me understand how the mic turns off: if users don’t use any punctuation or voice commands while dictating, the system considers them inactive, starts a timer and then turns off the mic.</p>
+      <p>That explained it. Radiologists dictate without punctuation, so the system read them as inactive. This led me to research how users dictate, and what other signals could show a user is active besides punctuation and voice commands.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Research 03</span>
+    <div class="prose">
+      <h3>Listening to how doctors dictate</h3>
+      <p>To craft a robust solution, we felt it was necessary to listen to the audio of the doctors who had complained.</p>
+      <ul>
+        <li>Requested the audio files of 5 doctors who were complaining.</li>
+        <li>Each file was longer than 5 minutes.</li>
+        <li>Received the files anonymised, as per our ISO policy.</li>
+      </ul>
+    </div>
+    <figure class="fig span"><img src="assets/cases/mic/audio.png" alt="Analysis notes for ten audio recordings" loading="lazy"><figcaption>My notes from the recordings. Names are blurred.</figcaption></figure>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Research 04</span>
+    <div class="prose">
+      <h3>Experimenting with real and random input</h3>
+      <p>I tested different dictations and natural conversations with the mic on, to see how Augnito handles intended and unintended input, and how we could tell an active user from an inactive one.</p>
+    </div>
+    <figure class="fig span"><img src="assets/cases/mic/experiments.png" alt="Transcripts from a random conversation, a real report, a phone conversation and a non-medical paragraph" loading="lazy"></figure>
+    <div class="prose">
+      <h4>Findings from the recordings and experiments</h4>
+      <div class="duo">
+        <div><h4>When actively dictating a report</h4><ul><li>One main voice</li><li>Consistent audio intensity</li><li>Pauses to analyse images</li><li>Mouse clicks during the pauses, not while dictating</li><li>Clear speech-to-text output, without blanks</li></ul></div>
+        <div><h4>When not dictating a report</h4><ul><li>Multiple voices alongside the main one</li><li>Blanks in the speech-to-text output</li><li>No consistent pauses</li><li>Filler words and multiple languages</li><li>Sometimes no input at all</li><li>Lots of discrepancies in the output</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEATION -->
+  <section class="story rv">
+    <span class="label mono">// Ideation</span>
+    <div class="prose">
+      <h3>Mapping the current logic</h3>
+      <p>I started by mapping how the mic decides to turn off today.</p>
+    </div>
+    <figure class="fig span"><img src="assets/cases/mic/logic.png" alt="Flowchart: mic turns on, a 5-minute timer starts, and resets only if punctuation or commands are detected" loading="lazy"></figure>
+    <div class="prose">
+      <h4>Brainstorming</h4>
+      <p>Using the CSM insights and the audio analysis, I brainstormed possible signals on my own, then detailed a couple of solutions after discussing them with the speech team.</p>
+      <ol class="nums two-col"><li>Check for perplexity</li><li>Add auto punctuation to the output</li><li>Check for filler words</li><li>Check for blanks</li><li>Check the number of speakers</li><li>Check for mouse clicks and moves</li><li>Changes in speech patterns</li><li>Keyword detection using a radiology word cloud</li><li>Confidence scores of transcribed text</li><li>Context-based analysis</li></ol>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="story rv">
+    <span class="label mono">// Solution</span>
+    <div class="prose">
+      <h3>Punctuation plus a confidence score</h3>
+      <p>The solution is all about deciding when to trigger the popup and when not to. After brainstorming, we met the speech and backend engineers to weigh the pros and cons of each idea, and narrowed it down to one: check the combination of punctuation and the confidence score of the transcribed text.</p>
+      <div class="table-wrap">
+        <table class="logic-table">
+          <thead><tr><th>Punctuation</th><th>Confidence score</th><th>Timer</th></tr></thead>
+          <tbody>
+            <tr><td>No</td><td>High</td><td class="ok">Reset timer</td></tr>
+            <tr><td>No</td><td>Low</td><td>Continue timer</td></tr>
+            <tr><td>Yes</td><td>Not needed</td><td class="ok">Reset timer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The confidence score is checked every 3 segments. Clear medical dictation scores high even without punctuation, so the timer resets. Background talk and noise score low, so the timer keeps running and the mic can still turn off to save storage.</p>
+    </div>
+  </section>
+
+  <section class="story cont rv">
+    <div class="prose">
+      <h3>An alert sound with the popup</h3>
+      <p>In the CSM calls we heard one more problem: doctors didn’t notice the mic had turned off after 5 minutes and kept dictating, because their eyes were on the image monitor.</p>
+      <p>I added an alert sound along with the popup, to draw the doctor’s attention back to the Spectra screen.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Validation &amp; launch</span>
+    <div class="prose">
+      <p>After implementation, we tested the logic with real reports dictated without punctuation. The new logic recognised them as active dictation and reset the timer.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Results</span>
+    <div class="prose">
+      <ul>
+        <li>Complaints about the mic switching off mid-dictation dropped sharply after launch.</li>
+        <li>Radiologists can dictate in their natural free-flow style, without adding punctuation to keep the mic on.</li>
+        <li>The mic still turns off when nobody is dictating, so the cloud-cost goal behind the feature is kept.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Reflection</span>
+    <div class="prose">
+      <h4>What I learned</h4>
+      <ul>
+        <li><strong>Question the brief.</strong> A configurable timer would have shipped quickly, but it wouldn’t have fixed the real cause.</li>
+        <li><strong>Learn how the system works.</strong> One conversation with the ML developer turned a vague complaint into a clear, testable cause.</li>
+        <li><strong>Listen to real usage.</strong> The recordings showed patterns, like pauses with mouse clicks, that no interview would have surfaced.</li>
+      </ul>
+      <h4>What I’d do next</h4>
+      <ul>
+        <li>Track how often the popup appears and how often doctors press “Keep Mic On”, to tune the logic with data.</li>
+        <li>Explore other signals from the brainstorm, such as mouse activity during pauses.</li>
+      </ul>
+    </div>
+  </section>
+
+  <a class="next-case rv" href="case-nikshay-dashboard.html">
+    <span class="label mono">// Next case study</span>
+    <b>Designing an adherence dashboard for Nikshay field staff <span class="arr">→</span></b>
+  </a>
+
+<section class="contact" id="contact">
+    <span class="label mono rv">// Let's connect</span>
+    <h2 data-split>Have something in mind? <em class="jit">Let’s shape it together.</em></h2>
+    <a class="mail rv" href="mailto:naveenbg94@gmail.com">naveenbg94@gmail.com</a>
+    <div class="socials rv">
+      <a class="btn primary" href="mailto:naveenbg94@gmail.com">Copy email <svg class="copy-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+      <a class="btn" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener">View resume <span class="arr">↗</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Naveen Kumar BG</span>
+    <span>Designed &amp; built in Bengaluru ✦</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js?v=30"></script>
+</body>
+</html>

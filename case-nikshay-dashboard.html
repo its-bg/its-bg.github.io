@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing an adherence dashboard for Nikshay field staff · Naveen Kumar BG</title>
+<meta name="description" content="Designing and usability-testing an adherence dashboard that helps Nikshay field staff spot missed TB doses and follow up quickly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
+<link rel="stylesheet" href="assets/site.css?v=30">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Naveen Kumar BG, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="M12.6 31V17l9 14V17M26.2 17v14M26.2 17h4.3a3.5 3.5 0 0 1 0 7h-4.3M26.2 24h4.9a3.5 3.5 0 0 1 0 7h-4.9"/></svg></a>
+    <div class="links">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="ai-workflow.html">AI Workflow</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="actions">
+      <a class="ext" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="resume" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener" aria-label="View resume"><span>Resume</span><i class="ra" aria-hidden="true">↗</i></a>
+      <button class="toggle sound" id="sound" aria-label="Play background music" aria-pressed="false" title="Play music">
+        <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="toggle" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="page-head">
+    <a class="back rv" href="work.html">← All work</a>
+    <div class="top mono rv"><span class="chip">Everwell Health</span></div>
+    <h1 data-split>Designing an adherence dashboard for Nikshay field staff</h1>
+    <p class="lede-lg rv">A new adherence monitoring dashboard, designed from scratch, that helps health workers in India’s national TB programme spot missed doses and follow up quickly.</p>
+  </header>
+
+  <dl class="case-meta rv">
+    <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
+    <div><dt>Company</dt><dd>Everwell Health</dd></div>
+    <div><dt>Worked with</dt><dd>An in-house researcher and the Product Manager</dd></div>
+    <div><dt>Platforms</dt><dd>Web app and mobile app</dd></div>
+  </dl>
+
+  <figure class="fig hero-fig rv"><img src="assets/cases/nikshay/hero.png?v=2" alt="Nikshay Adherence Summary dashboard on web and mobile" loading="eager"></figure>
+
+  <section class="story rv">
+    <span class="label mono">// At a glance</span>
+    <div class="prose">
+      <p><strong>Problem:</strong> Field staff had no single place to see which patients missed doses. They opened patient profiles one by one, which was slow and error-prone at scale.</p>
+      <p><strong>What I did:</strong> I turned research insights and rough wireframes into an adherence dashboard for web and mobile, tested the prototype with 8 field staff alongside the Product Manager, and redesigned the parts that tested poorly.</p>
+      <p><strong>Result:</strong> Shipped, after the design was validated with users before development.</p>
+      <div class="outcomes"><div><b>8</b><span>field staff in 1:1 usability testing</span></div><div><b>13</b><span>tasks scored per participant</span></div><div><b>3</b><span>design changes made after testing</span></div></div>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Overview</span>
+    <div class="prose">
+      <p>This project involved designing a new adherence monitoring dashboard from scratch for Nikshay’s field-level staff. The goal was to help health workers quickly identify patients who missed doses and follow up on time, without navigating through every patient record.</p>
+      <p>The solution was shaped by existing research insights, and the proposed design was usability-tested before development.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Context</span>
+    <div class="prose">
+      <p>Nikshay is a national public health platform that health workers use to manage and monitor treatment adherence for patients under their care.</p>
+      <p>Field staff relied on manual workflows, opening individual patient pages to find missed doses. This was time-consuming, error-prone and inefficient, especially at scale.</p>
+      <p>An in-house researcher ran field visits and interviews to understand how staff tracked adherence and where it broke down. These insights formed the foundation for the initial design.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// The problems</span>
+    <div class="prose">
+      <h4>For users</h4>
+      <ul>
+        <li>No single place to see daily adherence across patients.</li>
+        <li>Hard to tell who missed doses and needed follow-up, because staff opened patient profiles one by one.</li>
+        <li>High cognitive load and time spent going through each profile.</li>
+      </ul>
+      <h4>For the programme</h4>
+      <ul>
+        <li>Delayed patient follow-ups.</li>
+        <li>Reduced efficiency of field staff.</li>
+        <li>Risk of missed interventions in a high-stakes public health workflow.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Objective</span>
+    <div class="prose">
+      <h3>Design an adherence dashboard that lets field staff:</h3>
+      <ul>
+        <li>Monitor daily and overall adherence at a glance.</li>
+        <li>Quickly identify patients who need follow-up.</li>
+        <li>Understand adherence trends across patient groups.</li>
+        <li>Take action without excessive navigation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// My role</span>
+    <div class="prose">
+      <ul>
+        <li>Turned the research insights and rough wireframes into a dashboard concept.</li>
+        <li>Designed for both the web and mobile apps.</li>
+        <li>Planned and ran usability testing on the prototype with the Product Manager.</li>
+        <li>Iterated on the design based on the usability findings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Design</span>
+    <div class="prose">
+      <h3>The first version</h3>
+      <p>Based on data from earlier field visits and the in-house researcher’s insights, we started on the interface design, following the visual language of Nikshay’s existing UI guidelines.</p>
+    </div>
+    <figure class="fig span"><img src="assets/cases/nikshay/screens.png" alt="Adherence Summary screens for 99DOTS patients and Task Lists, on web and mobile" loading="lazy"></figure>
+  </section>
+
+  <!-- TESTING -->
+  <section class="story rv">
+    <span class="label mono">// Usability testing</span>
+    <div class="prose">
+      <h3>Validating the design before development</h3>
+      <h4>Objectives</h4>
+      <ul>
+        <li>Understand whether these visualisations would help users in their day-to-day work.</li>
+        <li>Gather usability feedback for both the app and the web.</li>
+        <li>Check whether the design is easy to understand and act on, and find improvements.</li>
+      </ul>
+      <h4>How we ran it</h4>
+      <p>This study was done together with the product and design teams. We invited 10 field staff from different regions, and 8 joined for 1:1 interviews over Google Meet. Each 45-minute session covered the participant’s role, their comfort with technology and how they use Nikshay, followed by a set of tasks to assess the usability of the dashboard. Participants kept their webcam on and shared their screen while using the prototype.</p>
+    </div>
+    <figure class="fig span"><img src="assets/cases/nikshay/sessions.png" alt="Five remote usability sessions over Google Meet with Nikshay field staff" loading="lazy"><figcaption>Glimpses from the remote sessions. Names, phone numbers, job titles and links are blurred.</figcaption></figure>
+  </section>
+
+  <section class="story cont rv">
+    <div class="prose"><h4>Test structure</h4></div>
+    <figure class="fig span"><img src="assets/cases/nikshay/structure.png" alt="Interview script: background questions, prototype tasks and follow-up questions" loading="lazy"></figure>
+    <div class="prose"><h4>User tasks</h4></div>
+    <figure class="fig span"><img src="assets/cases/nikshay/tasks.png" alt="13 tasks with their correct answers" loading="lazy"></figure>
+    <div class="prose"><h4>Test scoring</h4><p>Each answer was scored per participant, giving a usability score for every task. The lowest-scoring tasks showed what to redesign first.</p></div>
+    <figure class="fig span"><img src="assets/cases/nikshay/scoring.png" alt="Scoring sheet of each participant's answers per task, with participant names blurred" loading="lazy"><figcaption>Participant names are blurred.</figcaption></figure>
+  </section>
+
+  <!-- ITERATIONS -->
+  <section class="story rv">
+    <span class="label mono">// Iterations</span>
+    <div class="prose">
+      <h3>Design changes after testing</h3>
+      <p>Making patient insights easier to act on: clearer filters, an actionable follow-up list and more context for adherence.</p>
+      <ol class="focus"><li><span>01</span>Upfront filters</li><li><span>02</span>Patient follow-up</li><li><span>03</span>Adherence context</li></ol>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="story cont rv">
+    <span class="label mono">// 01 · Make context visible</span>
+    <div class="prose">
+      <h3>Upfront filters</h3>
+      <div class="q-card"><span class="mono">The question</span><p>Data for which category of patients is shown here? Are these public or private, and what is their disease type?</p></div>
+      <div class="score-row">
+        <div><b>19%</b><span><strong>Usability score</strong>Needs redesign</span></div>
+        <div><b>1 / 8</b><span><strong>Answered correctly</strong>Patient context was hard to find</span></div>
+      </div>
+      <div class="obs-grid">
+        <div><h4>Observations</h4><ul>
+          <li>Only 1 participant opened the filters to check the details.</li>
+          <li>1 more found the information with some help.</li>
+          <li>The rest didn’t realise there was more information inside the filters.</li>
+          <li>Once shown the filters, participants found the next questions very easy.</li>
+          <li>75% made correct selections once they knew about the filters.</li>
+        </ul></div>
+        <div class="rec"><h4>Make filters visible by default</h4><p>A filter button is a common pattern, but for our users a more open format works better: the details should be visible without clicking anything.</p><p class="rec-do">Keep filters open by default, and let users close them when needed.</p></div>
+      </div>
+    </div>
+    <div class="ba-stack span">
+      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>Context hidden behind a button</figcaption><img src="assets/cases/nikshay/iter/f-before.png" alt="Adherence Summary with filters collapsed behind a Filters button" loading="lazy"></figure>
+      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Filters open by default</figcaption><img src="assets/cases/nikshay/iter/f-after.png" alt="Adherence Summary with patient type, disease type and adherence technology filters open" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="story cont rv">
+    <span class="label mono">// 02 · Turn data into action</span>
+    <div class="prose">
+      <h3>Redesign the follow-up section</h3>
+      <div class="q-card"><span class="mono">The question</span><p>The graph shows that 370 patients need follow-up. Why do you think they need follow-up?</p></div>
+      <div class="score-row">
+        <div><b>37%</b><span><strong>Usability score</strong>Heading and legend didn’t match</span></div>
+        <div><b>2 / 8</b><span><strong>Answered correctly</strong>The reason for follow-up was unclear</span></div>
+      </div>
+      <div class="obs-grid">
+        <div><h4>Observations</h4><ul>
+          <li>Only 2 participants realised follow-up was needed because doses were missed; just 1 understood the doses were consecutive.</li>
+          <li>Staff say “missed doses”, so “unreported” wasn’t understood right away.</li>
+          <li>The heading “Need follow up” and the legend “consecutive days of unreported doses” didn’t match, which made the chart hard to read.</li>
+          <li>The explanation sat behind an “i” icon, but nobody noticed or clicked it.</li>
+        </ul></div>
+        <div class="rec"><h4>Say what needs attention</h4><p class="rec-do">Use a simple, clear heading that matches what the data shows.</p><p>Staff may sense something isn’t right with these patients, but not that it’s about missed doses. Show that directly, without making them work it out.</p></div>
+      </div>
+    </div>
+    <div class="ba-grid span">
+      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>A chart without a clear next step</figcaption><img src="assets/cases/nikshay/iter/fu-before.png" alt="Bar chart of patients needing follow-up by consecutive days of unreported doses" loading="lazy"><p>The reason for follow-up is left to interpretation.</p></figure>
+      <figure class="ba-card"><figcaption><span class="tag-after">After</span>An actionable adherence task list</figcaption><img src="assets/cases/nikshay/iter/fu-after.png" alt="Adherence Task List grouping patients by pending doses with View list actions" loading="lazy"><p>Patients grouped by pending doses, each with a direct “View list” action.</p></figure>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="story cont rv">
+    <span class="label mono">// 03 · Put the numbers in context</span>
+    <div class="prose">
+      <h3>A clearer view of average adherence</h3>
+      <p>Show the split between digital and manual reporting, and let users choose a time period.</p>
+    </div>
+    <div class="ba-grid span">
+      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>A single average</figcaption><img src="assets/cases/nikshay/iter/av-before.png" alt="Average Adherence gauge under a More Information heading" loading="lazy"><p>One average across patients, under a vague “More Information” heading.</p></figure>
+      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Split and time period</figcaption><img src="assets/cases/nikshay/iter/av-after.png" alt="Average Adherence card with digital and manual split and a time period dropdown" loading="lazy"><p>Digital and manual reporting, with a visible time-period selector.</p></figure>
+    </div>
+    <div class="closing span"><b>Less interpretation. More clarity.</b><span>Show patient context upfront, make follow-up obvious, and make the reporting period visible.</span></div>
+  </section>
+
+<section class="story rv">
+    <span class="label mono">// Results</span>
+    <div class="prose">
+      <h3>Shipped, validated before development</h3>
+      <p>At the end of each call, all users said the visualisations were very effective and useful. Without them, staff had to use UPP to find patients who hadn’t taken today’s dose, opening each patient’s page one by one, a long and tedious process. The dashboard makes adherence easy to understand, so they can follow up with patients quickly.</p>
+    </div>
+  </section>
+
+  <section class="story rv">
+    <span class="label mono">// Reflection</span>
+    <div class="prose">
+      <h4>What I learned</h4>
+      <ul>
+        <li><strong>Use the users’ words.</strong> “Missed doses” made sense instantly; “unreported doses” didn’t. Labels matter as much as layout.</li>
+        <li><strong>Don’t hide what matters.</strong> A common pattern like a filter button can still be invisible to users who aren’t used to it.</li>
+      </ul>
+      <h4>What I’d do next</h4>
+      <ul>
+        <li>Re-test the redesigned sections to confirm the scores improved.</li>
+        <li><strong>Measure real impact:</strong> track “View list” usage after launch, meaning how often staff go from the task list straight to following up with patients. It shows whether the redesign actually speeds up follow-ups, not just whether it tests well.</li>
+      </ul>
+    </div>
+  </section>
+
+  <a class="next-case rv" href="case-spectra-modular-ui.html">
+    <span class="label mono">// Next case study</span>
+    <b>Modernizing Spectra with a modular UI <span class="arr">→</span></b>
+  </a>
+
+<section class="contact" id="contact">
+    <span class="label mono rv">// Let's connect</span>
+    <h2 data-split>Have something in mind? <em class="jit">Let’s shape it together.</em></h2>
+    <a class="mail rv" href="mailto:naveenbg94@gmail.com">naveenbg94@gmail.com</a>
+    <div class="socials rv">
+      <a class="btn primary" href="mailto:naveenbg94@gmail.com">Copy email <svg class="copy-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+      <a class="btn" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener">View resume <span class="arr">↗</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Naveen Kumar BG</span>
+    <span>Designed &amp; built in Bengaluru ✦</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js?v=30"></script>
+</body>
+</html>
