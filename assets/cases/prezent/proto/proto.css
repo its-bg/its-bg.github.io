@@ -1,13 +1,10 @@
 /* Clickable product prototype. Every position is in the design's own pixels (1440 x 955) times --u. */
 /* Navy stage, full column width. The screen is as large as fits with the caption below the site menu. */
 .pt { gap: 14px; }
-/* Flat 4px border in the Prezent logo navy, with a lighter blue slowly travelling around it */
-@property --pt-a { syntax: "<angle>"; inherits: false; initial-value: 130deg; }
-@keyframes pt-edge { to { --pt-a: 490deg; } }
+/* Flat 4px border in the Prezent logo navy */
 .pt-panel { display: grid; justify-items: center; }
-.pt-win { --bz: 4px; box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); --c1: #043561; --c2: #0f5a9c; --c3: #4aa3ea; background: conic-gradient(from var(--pt-a), var(--c1) 0 32%, var(--c2) 44%, var(--c3) 50%, var(--c2) 56%, var(--c1) 68% 100%); animation: pt-edge 9s linear infinite; }
-:root[data-theme="dark"] .pt-win { --c1: #0f4a80; --c2: #2475bd; --c3: #6dbcf7; }
-[data-auto="0"] .pt-win { animation-play-state: paused; }
+.pt-win { --bz: 4px; box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #043561; }
+:root[data-theme="dark"] .pt-win { background: #0f4a80; }
 
 .pt-view { --u: calc(100cqw / 1440); position: relative; overflow: hidden; border-radius: 12px; height: calc(955 * var(--u)); background: #fff; }
 .pt-stage { --e: cubic-bezier(.22,.8,.24,1); position: absolute; top: 0; left: 0; width: calc(1440 * var(--u)); height: calc(955 * var(--u)); transition: transform .8s var(--e); }
