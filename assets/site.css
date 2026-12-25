@@ -813,6 +813,12 @@ html.rp-lock, html.rp-lock body { overflow: hidden; }
 .pz-feat h3 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
 .pz .pz-feat .n { color: var(--accent); }
 .pz-slot { aspect-ratio: auto; min-height: 260px; }
+.pz-shot { margin: 0; display: grid; justify-items: center; padding: clamp(16px, 4vw, 48px); border-radius: 24px; background: #dfe9f3; }
+.pz-shot.navy { background: #043561; }
+:root[data-theme="dark"] .pz-shot:not(.navy) { background: #16243a; }
+.pz-shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 50px -24px rgba(0,15,40,.4); }
+.pz-shot.navy img { max-width: 680px; } .pz-shot.wide img { max-width: 1000px; } .pz-shot.mid img { max-width: 520px; }
+.pz-shot.tool img { width: auto; height: 500px; border-radius: 14px; }
 /* results */
 .pz-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .pz-nums b { display: block; font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
