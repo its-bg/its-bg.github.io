@@ -1,10 +1,11 @@
 /* Clickable product prototype. Every position is in the design's own pixels (1440 x 955) times --u. */
 /* Navy stage, full column width. The screen is as large as fits with the caption below the site menu. */
 .pt { gap: 14px; }
-/* Flat 4px border in the Prezent logo navy, with a soft shadow */
-.pt-panel { display: grid; justify-items: center; padding-bottom: clamp(14px, 2vw, 28px); }
-.pt-win { --bz: 4px; box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #043561; box-shadow: 0 2px 6px rgba(4,30,58,.08), 0 14px 28px -8px rgba(4,30,58,.16), 0 40px 70px -24px rgba(4,30,58,.32); }
-:root[data-theme="dark"] .pt-win { background: #0f4a80; box-shadow: 0 30px 60px -20px #000; }
+/* Flat 4px border in the Prezent logo navy, with a soft navy to blue gradient shadow cast to the right and down */
+.pt-panel { --pw: min(100%, max(560px, calc((100svh - 100px) * 1.508))); --sx: clamp(8px, 1.7vw, 24px); --sy: clamp(14px, 2.5vw, 36px); isolation: isolate; display: grid; justify-items: center; padding-bottom: clamp(26px, 3.6vw, 52px); }
+.pt-panel::before { content: ""; grid-area: 1 / 1; z-index: -1; width: var(--pw); border-radius: 24px; background: linear-gradient(120deg, #043561 0%, #0f5fae 48%, #4aa3ea 78%, #8fd0ff 100%); transform: translate(var(--sx), var(--sy)); filter: blur(clamp(14px, 2.2vw, 32px)); opacity: .5; pointer-events: none; }
+.pt-win { --bz: 4px; grid-area: 1 / 1; box-sizing: border-box; width: var(--pw); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #043561; box-shadow: 0 2px 6px rgba(4,30,58,.1); }
+:root[data-theme="dark"] .pt-win { background: #0f4a80; }
 
 .pt-view { --u: calc(100cqw / 1440); position: relative; overflow: hidden; border-radius: 12px; height: calc(955 * var(--u)); background: #fff; }
 .pt-stage { --e: cubic-bezier(.22,.8,.24,1); position: absolute; top: 0; left: 0; width: calc(1440 * var(--u)); height: calc(955 * var(--u)); transition: transform .8s var(--e); }
@@ -97,7 +98,7 @@
 
 /* phones: show about two thirds of the screen and pan to what matters */
 @media (max-width: 640px) {
-  .pt-win { width: 100%; }
+  .pt-panel { --pw: 100%; }
   .pt-cursor { width: 18px; height: 18px; }
   .pt-view { --u: calc(100cqw / 900); }
   .pt-stage { transform: translateX(calc(var(--pan, -304) * var(--u))); }
