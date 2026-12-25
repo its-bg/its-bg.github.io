@@ -1,9 +1,9 @@
 /* Clickable product prototype. Every position is in the design's own pixels (1440 x 955) times --u. */
 /* Navy stage, full column width. The screen is as large as fits with the caption below the site menu. */
 .pt { gap: 14px; }
-/* Flat 4px border in the Prezent logo navy, with a soft grey shadow cast to the right and down */
-.pt-panel { --pw: min(100%, max(560px, calc((100svh - 100px) * 1.508))); --sx: clamp(8px, 1.7vw, 24px); --sy: clamp(14px, 2.5vw, 36px); isolation: isolate; display: grid; justify-items: center; padding-bottom: clamp(26px, 3.6vw, 52px); }
-.pt-panel::before { content: ""; grid-area: 1 / 1; z-index: -1; width: var(--pw); border-radius: 24px; background: linear-gradient(120deg, #4a4a4e 0%, #6e6e73 55%, #98989d 100%); transform: translate(var(--sx), var(--sy)); filter: blur(clamp(14px, 2.2vw, 32px)); opacity: .42; pointer-events: none; }
+/* Flat 4px border in the Prezent logo navy, with a soft grey shadow: --sx past the top, left and right edges, --sy below */
+.pt-panel { --pw: min(100%, max(560px, calc((100svh - 100px) * 1.508))); --sx: 16px; --sy: 36px; isolation: isolate; display: grid; justify-items: center; padding-bottom: clamp(26px, 3.6vw, 52px); }
+.pt-panel::before { content: ""; grid-area: 1 / 1; z-index: -1; box-sizing: border-box; width: calc(var(--pw) + 2 * var(--sx)); margin: calc(-1 * var(--sx)) 0 calc(-1 * var(--sy)); border-radius: 24px; background: linear-gradient(180deg, #98989d 0%, #6e6e73 55%, #4a4a4e 100%); filter: blur(clamp(12px, 1.7vw, 22px)); opacity: .42; pointer-events: none; }
 :root[data-theme="dark"] .pt-panel::before { background: #000; opacity: .8; }
 .pt-win { --bz: 4px; grid-area: 1 / 1; box-sizing: border-box; width: var(--pw); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #043561; box-shadow: 0 2px 6px rgba(18,18,20,.1); }
 :root[data-theme="dark"] .pt-win { background: #0f4a80; }
@@ -99,7 +99,7 @@
 
 /* phones: show about two thirds of the screen and pan to what matters */
 @media (max-width: 640px) {
-  .pt-panel { --pw: 100%; }
+  .pt-panel { --pw: 100%; --sx: 8px; --sy: 18px; }
   .pt-cursor { width: 18px; height: 18px; }
   .pt-view { --u: calc(100cqw / 900); }
   .pt-stage { transform: translateX(calc(var(--pan, -304) * var(--u))); }
