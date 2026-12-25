@@ -1,9 +1,9 @@
 /* Clickable product prototype. Every position is in the design's own pixels (1440 x 955) times --u. */
 /* Navy stage, full column width. The screen is as large as fits with the caption below the site menu. */
 .pt { gap: 14px; }
-/* Flat 8px black border */
+/* Flat 4px black border */
 .pt-panel { display: grid; justify-items: center; }
-.pt-win { --bz: 8px; box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #121214; }
+.pt-win { --bz: 4px; box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: #121214; }
 :root[data-theme="dark"] .pt-win { background: #34343a; }
 
 .pt-view { --u: calc(100cqw / 1440); position: relative; overflow: hidden; border-radius: 12px; height: calc(955 * var(--u)); background: #fff; }
@@ -97,7 +97,7 @@
 
 /* phones: show about two thirds of the screen and pan to what matters */
 @media (max-width: 640px) {
-  .pt-win { --bz: 5px; width: 100%; }
+  .pt-win { width: 100%; }
   .pt-cursor { width: 18px; height: 18px; }
   .pt-view { --u: calc(100cqw / 900); }
   .pt-stage { transform: translateX(calc(var(--pan, -304) * var(--u))); }
