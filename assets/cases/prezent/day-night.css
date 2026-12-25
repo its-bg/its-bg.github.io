@@ -1,6 +1,6 @@
-/* Day and night theme: navy and white sections take turns, and each pair fades through clear blues. The navy is the Prezent logo navy, #043561. */
+/* Day and night theme: navy and white sections take turns, and each pair fades through clear blues. The navy is the deep navy of the Prezent palette, #01213C. */
 .dn { background: #fff; font-family: Figtree, system-ui, sans-serif; letter-spacing: 0; }
-.on-dark { --bg: #043561; --bg-2: #0d4a80; --band: #043561; --ink: #f4faff; --ink-2: #c6dcf0; --ink-3: #a5c4de; --line: rgba(160,210,250,.3); --card: rgba(140,200,250,.1); --tile: #0d4a80; --accent: #8fd0ff; --good: #6fdcae; }
+.on-dark { --bg: #01213c; --bg-2: #0a3358; --band: #01213c; --ink: #f4faff; --ink-2: #bfd6eb; --ink-3: #9abbd6; --line: rgba(155,206,250,.26); --card: rgba(130,192,245,.09); --tile: #0a3358; --accent: #8accff; --good: #6fdcae; }
 .on-light { --bg: #fff; --bg-2: #ecf6fd; --band: #fff; --ink: #01213c; --ink-2: #3a5670; --ink-3: #587189; --line: #cfe1f0; --card: #fff; --tile: #fff; --accent: #0268bd; --good: #0b7a4b; }
 .dn .on-dark, .dn .on-light { color: var(--ink); }
 .dn > nav { background: color-mix(in srgb, var(--bg) 95%, transparent); transition: background .35s, color .35s, border-color .35s; }
@@ -10,7 +10,7 @@
 /* sections and the fades between them */
 .zone { background: var(--bg); padding-block: clamp(24px, 4vw, 56px); scroll-margin-top: 40px; }
 .zone > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 5.5vw, 80px); }
-.fade { height: clamp(170px, 24vw, 340px); background: linear-gradient(var(--dir), #043561 0%, #053d70 12%, #084d8c 25%, #0f64b2 39%, #2a86d6 53%, #66b2f0 67%, #abd6f9 80%, #dff0fd 91%, #fff 100%); margin-block: -1px; position: relative; }
+.fade { height: clamp(170px, 24vw, 340px); background: linear-gradient(var(--dir), #01213c 0%, #022d52 13%, #054077 27%, #0b5da8 41%, #2585d6 55%, #66b2f0 68%, #abd6f9 80%, #dff0fd 91%, #fff 100%); margin-block: -1px; position: relative; }
 .fade.dawn { --dir: to bottom; } .fade.dusk { --dir: to top; }
 .fade.short { height: clamp(110px, 14vw, 200px); }
 
@@ -51,7 +51,7 @@
 
 /* problem: one night, from evening to morning */
 .night { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
-.night::before { content: ""; grid-column: 1 / -1; height: clamp(72px, 9vw, 128px); border-radius: 16px; margin-bottom: 24px; background: linear-gradient(90deg, #dff0fd 0%, #66b2f0 11%, #0a5ca6 25%, #01182d 42%, #01182d 60%, #0a5ca6 76%, #66b2f0 89%, #fff 100%); box-shadow: inset 0 0 0 1px var(--line); }
+.night::before { content: ""; grid-column: 1 / -1; height: clamp(72px, 9vw, 128px); border-radius: 16px; margin-bottom: 24px; background: linear-gradient(90deg, #dff0fd 0%, #66b2f0 11%, #0a5ca6 25%, #000f1e 42%, #000f1e 60%, #0a5ca6 76%, #66b2f0 89%, #fff 100%); box-shadow: inset 0 0 0 1px var(--line); }
 .night li { display: grid; gap: 4px; align-content: start; }
 .night span { color: var(--accent); font-size: 15px; } .night b { font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } .night p { color: var(--ink-2); font-size: 16px; line-height: 1.4; }
 .loop { position: relative; height: 56px; margin: calc(-1 * clamp(8px, 2.5vw, 40px)) 10% 24px 24px; border: 2px dashed var(--ink-3); border-top: 0; border-radius: 0 0 24px 24px; display: grid; place-items: end center; }
@@ -128,7 +128,7 @@
   .hero-row, .trio, .needs, .sys, .tries, .feats { grid-template-columns: minmax(0, 1fr); }
   .hero-zone dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
   .night { grid-template-columns: 56px minmax(0, 1fr); gap: 28px 20px; }
-  .night::before { grid-column: 1; grid-row: 1 / span 5; height: 100%; margin: 0; background: linear-gradient(#dff0fd 0%, #66b2f0 11%, #0a5ca6 25%, #01182d 42%, #01182d 60%, #0a5ca6 76%, #66b2f0 89%, #fff 100%); }
+  .night::before { grid-column: 1; grid-row: 1 / span 5; height: 100%; margin: 0; background: linear-gradient(#dff0fd 0%, #66b2f0 11%, #0a5ca6 25%, #000f1e 42%, #000f1e 60%, #0a5ca6 76%, #66b2f0 89%, #fff 100%); }
   .night li { grid-column: 2; }
   .loop { height: auto; margin: 0; border: 2px dashed var(--ink-3); border-radius: 16px; padding: 16px; } .loop::before { display: none; } .loop span { transform: none; padding: 0; }
   .track { grid-template-columns: minmax(0, 1fr); } .track h3 { padding: 0 0 16px; } .four, .people ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
