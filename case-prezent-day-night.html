@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/cases/prezent/proto/proto.css?v=20">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/cases/prezent/day-night.css?v=1">
+<link rel="stylesheet" href="assets/cases/prezent/day-night.css?v=2">
 </head>
 <body class="dn">
-<nav class="on-dark">
+<nav class="on-light">
   <div class="wrap">
     <a href="index.html" class="logo" aria-label="Naveen Kumar BG, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="M12.6 31V17l9 14V17M26.2 17v14M26.2 17h4.3a3.5 3.5 0 0 1 0 7h-4.3M26.2 24h4.9a3.5 3.5 0 0 1 0 7h-4.9"/></svg></a>
     <div class="links">
@@ -35,7 +35,7 @@
   </div>
 </nav>
 <main>
-<header class="zone hero-zone on-dark" id="top"><div class="wrap">
+<header class="zone hero-zone on-light" id="top"><div class="wrap">
   <a class="back" href="work.html">← All work</a>
   <div class="hero-row">
     <h1>Taking deck creation from overnight to minutes with AI</h1>
@@ -44,9 +44,9 @@
   <dl><div><dt>Role</dt><dd>Senior UX Designer</dd></div><div><dt>Company</dt><dd>Prezent.ai</dd></div><div><dt>Team</dt><dd>4 designers, 2 editors, 2 product managers</dd></div><div><dt>Timeline</dt><dd>8 months</dd></div></dl>
 </div></header>
 
-<div class="fade dawn short" aria-hidden="true"></div>
+<div class="fade dusk short" aria-hidden="true"></div>
 
-<section class="zone first on-light" id="summary"><div class="wrap">
+<section class="zone first on-dark" id="summary"><div class="wrap">
   <figure class="fig hero-fig pt" data-s="home" data-nav="0" data-menu="0">
     <div class="pt-panel"><div class="pt-win">
       <div class="pt-view" role="group" aria-label="Clickable prototype of Prezent’s AI builder: write a prompt, watch the deck being built, then open it in the editor">
@@ -75,17 +75,17 @@
   <nav class="jump" aria-label="Chapters"><a href="#problem">Problem</a><a href="#process">Process</a><a href="#requirements">Requirements</a><a href="#benchmarking">Benchmarking</a><a href="#system">Design system</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#results">Results</a><a href="#reflection">Reflection</a></nav>
 </div></section>
 
-<div class="fade dusk" aria-hidden="true"></div>
+<div class="fade dawn" aria-hidden="true"></div>
 
-<section class="zone on-dark" id="problem"><div class="wrap">
+<section class="zone on-light" id="problem"><div class="wrap">
   <header class="head"><span class="kicker">The problem</span><h2>One small change could cost a whole day</h2><p>Clients in the US sent a brief at the end of their day, and a team in India designed the slides while they slept. It was dependable, but AI tools were teaching people to expect a draft right away.</p></header>
   <ol class="night"><li><span>Evening · US</span><b>A brief arrives</b><p>Files and a deadline, by email</p></li><li><span>Night · India</span><b>Work is assigned</b><p>The account team finds designers</p></li><li><span>Overnight</span><b>Slides are built by hand</b><p>80+ designers, client templates</p></li><li><span>Early morning</span><b>The brand is checked</b><p>Fixes before it goes out</p></li><li><span>Morning · US</span><b>The deck lands</b><p>Edits join the next night’s queue</p></li></ol>
   <p class="loop"><span>Need an edit? Go back to the start and wait another night.</span></p>
   <div class="trio"><div><h3>Slow</h3><p>Even a small edit waited for the next cycle.</p></div><div><h3>Hard to scale</h3><p>More clients meant hiring more designers.</p></div><div><h3>One style for all</h3><p>Slides matched the brand, not the executive or scientist reading them.</p></div></div>
 </div></section>
-<div class="fade dawn" aria-hidden="true"></div>
+<div class="fade dusk" aria-hidden="true"></div>
 
-<section class="zone on-light" id="process"><div class="wrap">
+<section class="zone on-dark" id="process"><div class="wrap">
   <header class="head"><span class="kicker">Process</span><h2>Prototype in AI first, polish in Figma last</h2><p>We were designing an AI product, so we used AI to design it.</p></header>
   <div class="track">
     <h3>Explore quickly</h3><ol class="four"><li><i>1</i><b>Requirements</b><span>Needs and use cases</span></li><li><i>2</i><b>Benchmarking</b><span>Other AI deck tools</span></li><li><i>3</i><b>Design system</b><span>Started with AI</span></li><li><i>4</i><b>Prototypes</b><span>Claude and Figma Make</span></li></ol>
@@ -93,39 +93,44 @@
     <h3>Polish and ship</h3><ol class="four"><li><i>5</i><b>Detailed design</b><span>Only what was agreed</span></li><li><i>6</i><b>Handover</b><span>Live prototype and Figma files</span></li><li><i>7</i><b>QA and release</b><span>Checked against the prototype</span></li></ol>
   </div>
 </div></section>
-<div class="fade dusk" aria-hidden="true"></div>
+<div class="fade dawn" aria-hidden="true"></div>
 
-<section class="zone on-dark" id="requirements"><div class="wrap">
+<section class="zone on-light" id="requirements"><div class="wrap">
   <header class="head"><span class="kicker">Requirements</span><h2>Agreeing what the product had to do</h2><p>We ranked the needs with our product manager and mapped a flow for each user before drawing any screens.</p></header>
   <div class="needs"><div class="must"><h3>Must have</h3><ul><li>Read long, mixed files and track sources</li><li>Apply each client’s brand by default</li><li>Fit the deck to its audience</li><li>Edit by chat or on the slide</li></ul></div>
   <div class="less"><h3>Should have</h3><ul><li>Swap layouts and templates quickly</li><li>Create posters and brochures too</li><li>Reuse slides from earlier work</li></ul><h3>Could have</h3><ul><li>Send a deck to experts for a final polish</li></ul></div></div>
   <div class="people"><h3>Four people we designed for</h3><ul><li><b>Medical science liaison</b><span>Needs an advisory board deck from new research</span></li><li><b>Commercial lead</b><span>Needs a quarterly review from data and past slides</span></li><li><b>Brand manager</b><span>Needs old decks moved to a new template</span></li><li><b>Medical writer</b><span>Needs a poster or review from a paper</span></li></ul></div>
 </div></section>
-<div class="fade dawn" aria-hidden="true"></div>
+<div class="fade dusk" aria-hidden="true"></div>
 
-<section class="zone on-light" id="benchmarking"><div class="wrap">
+<section class="zone on-dark" id="benchmarking"><div class="wrap">
   <header class="head"><span class="kicker">Benchmarking</span><h2>Fast drafts were common. Enterprise fit wasn’t.</h2></header>
   <table class="bench"><thead><tr><th>Tool</th><th>Does well</th><th>Gap for our users</th></tr></thead><tbody><tr><th scope="row">Beautiful.ai</th><td data-l="Does well">Layouts that stay neat as you edit</td><td data-l="Gap for our users">Little domain or audience context</td></tr><tr><th scope="row">Gamma</th><td data-l="Does well">Very quick first drafts</td><td data-l="Gap for our users">Limited brand control for large companies</td></tr><tr><th scope="row">Decktopus</th><td data-l="Does well">Simple pitch decks</td><td data-l="Gap for our users">Not made for many long source files</td></tr></tbody></table>
   <p class="take">So we focused on brand control, domain depth and audience fit.</p>
 </div></section>
-<div class="fade dusk" aria-hidden="true"></div>
+<div class="fade dawn" aria-hidden="true"></div>
 
-<section class="zone on-dark" id="system"><div class="wrap">
+<section class="zone on-light" id="system"><div class="wrap">
   <header class="head"><span class="kicker">Design system</span><h2>One source for every screen</h2><p>We generated a first version with AI, then moved its tokens into Figma.</p></header>
   <div class="sys"><ul class="pz-sw"><li style="background:#043561;color:#fff"><b>Navy</b><span>#043561</span></li><li style="background:#01213C;color:#fff"><b>Deep navy</b><span>#01213C</span></li><li style="background:#ECF6FD;color:#01213C"><b>Tint</b><span>#ECF6FD</span></li><li style="background:#F3F7FC;color:#01213C"><b>Mist</b><span>#F3F7FC</span></li><li style="background:#D5D7DA;color:#01213C"><b>Border</b><span>#D5D7DA</span></li><li style="background:#CDD7DF;color:#01213C"><b>Disabled</b><span>#CDD7DF</span></li></ul><div class="pz-type"><strong aria-hidden="true">Aa</strong><div><span style="font-size:28px;font-weight:700">Heading 1 · 28</span><span style="font-size:20px;font-weight:700">Heading 2 · 20</span><span style="font-size:16px">Body · 16</span><span style="font-size:12px">Caption · 12</span></div><small>Lato</small></div></div>
 </div></section>
-<div class="fade dawn" aria-hidden="true"></div>
+<div class="fade dusk" aria-hidden="true"></div>
 
-<section class="zone on-light" id="iterations"><div class="wrap">
+<section class="zone on-dark" id="iterations"><div class="wrap">
   <header class="head"><span class="kicker">Iterations</span><h2>Making a few minutes’ wait feel shorter</h2><p>Generating a deck takes time. We prototyped four loaders and reviewed them with stakeholders.</p></header>
   <div class="tries"><div><ol class="pz-opts"><li><div class="ld" aria-hidden="true"><p class="d tall"><i></i><u></u><u></u><u></u></p><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n"><i></i><u></u></p><p class="n"><i></i><u></u></p><em></em></div><b>1 · Expanded step</b><span>Everything is visible, but the list gets long</span></li><li><div class="ld" aria-hidden="true"><p class="a tall"><i></i><u></u><u></u><u></u></p><em></em></div><b>2 · Current step only</b><span>Tidy, but you lose your place</span></li><li><div class="ld" aria-hidden="true"><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n tall"><i></i><u></u><u></u></p><p class="n tall"><i></i><u></u><u></u></p><em></em></div><b>3 · Forward focus</b><span>Shows what’s next, hides what’s done</span></li><li class="chosen"><div class="ld" aria-hidden="true"><p class="d"><i></i><u></u></p><p class="d"><i></i><u></u></p><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n"><i></i><u></u></p><p class="n"><i></i><u></u></p><em></em></div><b>4 · Compact steps</b><span>Done steps shrink, the current one stays open</span></li></ol>
     <p class="note">Simplified sketches of each pattern, not the final screens.</p></div>
     <figure><img src="assets/cases/prezent/loader-final.webp" width="1690" height="1459" alt="The final loader: “Gathering your content” is open with its three steps, and four later steps are waiting" loading="lazy"><figcaption>The final loader</figcaption></figure></div>
 </div></section>
+<div class="fade dawn" aria-hidden="true"></div>
+
+<section class="zone pause on-light" id="solution"><div class="wrap">
+  <header class="head"><span class="kicker">Solution</span><h2>From a prompt to a finished deck</h2></header>
+
+</div></section>
 <div class="fade dusk" aria-hidden="true"></div>
 
-<section class="zone on-dark" id="solution"><div class="wrap">
-  <header class="head"><span class="kicker">Solution</span><h2>From a prompt to a finished deck</h2></header>
+<section class="zone on-dark" aria-label="What we designed"><div class="wrap">
   <div class="feats">
 <div class="feat full"><div><h3>Start with a prompt</h3><p>One box takes files, links, screenshots and connected apps.</p></div><figure><img src="assets/cases/prezent/prompt-box.webp" width="2208" height="1080" alt="The prompt box with two attached files, a written prompt, a tagged colleague, a template and a spreadsheet" loading="lazy"></figure></div>
 <div class="feat chat"><div><h3>Edit by talking to Astrid</h3><p>Describe a change and see it on the slide. If a request is vague, Prezent’s AI assistant asks first.</p></div><figure><img src="assets/cases/prezent/editor-chat.webp" width="1311" height="1296" alt="A chat with Astrid AI: the request with its files, then a reply saying the brochure is ready to refine" loading="lazy"></figure></div>
