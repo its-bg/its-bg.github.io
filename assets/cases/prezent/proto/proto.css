@@ -1,13 +1,13 @@
 /* Clickable product prototype. Every position is in the design's own pixels (1440 x 955) times --u. */
 /* Navy stage, full column width. The screen is as large as fits with the caption below the site menu. */
 .pt { gap: 14px; }
-/* Thin black device frame: a bevelled edge, a lit top rim and a soft floor shadow */
+/* Thin grey device frame: a bevelled edge, a lit top rim and a soft floor shadow */
 .pt-panel { display: grid; justify-items: center; padding-bottom: 14px; }
-.pt-win { --bz: clamp(5px, .7vw, 8px); box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: linear-gradient(160deg, #3a3a40 0%, #17171a 22%, #0c0c0e 70%, #26262b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.08), inset 0 -2px 2px rgba(0,0,0,.7), 0 0 0 1px #08080a, 0 2px 3px rgba(18,18,20,.22), 0 14px 24px -10px rgba(18,18,20,.28), 0 36px 56px -28px rgba(18,18,20,.38); }
-:root[data-theme="dark"] .pt-win { background: linear-gradient(160deg, #5a5a62 0%, #2c2c31 22%, #1d1d21 70%, #44444b 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1px #000, 0 30px 60px -24px #000; }
+.pt-win { --bz: clamp(5px, .7vw, 8px); box-sizing: border-box; width: min(100%, max(560px, calc((100svh - 100px) * 1.508))); container-type: inline-size; padding: var(--bz); border-radius: calc(12px + var(--bz)); background: linear-gradient(160deg, #dcdcdf 0%, #bcbcc1 24%, #a9a9af 70%, #c6c6ca 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.28), inset 0 -2px 2px rgba(18,18,20,.16), 0 0 0 1px #8e8e95, 0 2px 3px rgba(18,18,20,.14), 0 14px 24px -10px rgba(18,18,20,.2), 0 36px 56px -28px rgba(18,18,20,.3); }
+:root[data-theme="dark"] .pt-win { background: linear-gradient(160deg, #8b8b92 0%, #66666d 24%, #55555b 70%, #77777e 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.1), 0 0 0 1px #000, 0 30px 60px -24px #000; }
 
-.pt-view { --u: calc(100cqw / 1440); position: relative; overflow: hidden; border-radius: 12px; height: calc(955 * var(--u)); background: #fff; }
+.pt-view { --u: calc(100cqw / 1440); position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgba(18,18,20,.22); height: calc(955 * var(--u)); background: #fff; }
 .pt-stage { --e: cubic-bezier(.22,.8,.24,1); position: absolute; top: 0; left: 0; width: calc(1440 * var(--u)); height: calc(955 * var(--u)); transition: transform .8s var(--e); }
 .pt-stage .p { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); max-width: none; border-radius: 0; pointer-events: none; user-select: none; }
 .pt-stage .p, .pt-scene, .pt-g { transition: transform .6s var(--e), opacity .4s ease, clip-path .6s var(--e), top .6s var(--e), height .6s var(--e); }
