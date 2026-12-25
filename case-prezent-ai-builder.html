@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taking deck creation from overnight to minutes with AI · Naveen Kumar BG</title>
+<meta name="description" content="Designing Prezent’s AI deck builder and chat-based editor for enterprise life-sciences teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
+<link rel="stylesheet" href="assets/site.css?v=40">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Naveen Kumar BG, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="M12.6 31V17l9 14V17M26.2 17v14M26.2 17h4.3a3.5 3.5 0 0 1 0 7h-4.3M26.2 24h4.9a3.5 3.5 0 0 1 0 7h-4.9"/></svg></a>
+    <div class="links">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="ai-workflow.html">AI Workflow</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="actions">
+      <a class="ext" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="resume" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener" aria-label="View resume"><span>Resume</span><i class="ra" aria-hidden="true">↗</i></a>
+      <button class="toggle sound" id="sound" aria-label="Play background music" aria-pressed="false" title="Play music">
+        <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="toggle" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="page-head">
+    <a class="back rv" href="work.html">← All work</a>
+    <div class="top mono rv"><span class="chip">Prezent.ai</span></div>
+    <h1 data-split>Taking deck creation from overnight to minutes with AI</h1>
+    <p class="lede-lg rv">Designing an AI builder and chat-based editor that give enterprise teams an on-brand deck, shaped for its audience, without waiting for the next morning.</p>
+  </header>
+
+  <dl class="case-meta rv">
+    <div><dt>Role</dt><dd>Senior UX Designer</dd></div>
+    <div><dt>Company</dt><dd>Prezent.ai</dd></div>
+    <div><dt>Team</dt><dd>4 designers, 2 editors, 2 product managers</dd></div>
+    <div><dt>Timeline</dt><dd>8 months</dd></div>
+  </dl>
+
+  <figure class="fig hero-fig rv"><img src="assets/cases/prezent/cover.webp?v=2" width="2000" height="1303" alt="Prezent’s AI builder home screen, with a prompt box and quick-start options" loading="eager"></figure>
+
+  <section class="pz pz-sum" id="summary">
+    <header class="pz-head rv"><span class="label mono">// The short version</span></header>
+    <div class="pz-cards c3 big rv"><div><span class="mono">Problem</span><p>Decks were made by hand, overnight. Every edit cost clients another night.</p></div><div><span class="mono">What we designed</span><p>A prompt-first builder, an editor you can talk to, audience personalisation and the design system behind them.</p></div><div><span class="mono">Result</span><p>A first draft now takes minutes, and people can refine it themselves.</p></div></div>
+    <nav class="pz-toc rv" aria-label="Chapters"><a href="#problem">Problem</a><a href="#process">Process</a><a href="#requirements">Requirements</a><a href="#benchmarking">Benchmarking</a><a href="#system">Design system</a><a href="#iterations">Iterations</a><a href="#solution">Solution</a><a href="#results">Results</a><a href="#reflection">Reflection</a></nav>
+  </section>
+
+  <section class="pz band dark" id="problem">
+    <header class="pz-head rv"><span class="label mono">// The problem</span><h2>One small change could cost <span class="serif">a whole day</span></h2><p>Clients in the US sent a brief at the end of their day, and a team in India designed the slides while they slept. It was dependable, but AI tools were teaching people to expect a draft right away.</p></header>
+    <ol class="pz-time rv"><li><i aria-hidden="true"></i><span class="mono">Evening · US</span><b>A brief arrives</b><p>Files and a deadline, by email</p></li><li><i aria-hidden="true"></i><span class="mono">Night · India</span><b>Work is assigned</b><p>The account team finds designers</p></li><li><i aria-hidden="true"></i><span class="mono">Overnight</span><b>Slides are built by hand</b><p>80+ designers, client templates</p></li><li><i aria-hidden="true"></i><span class="mono">Early morning</span><b>The brand is checked</b><p>Fixes before it goes out</p></li><li><i aria-hidden="true"></i><span class="mono">Morning · US</span><b>The deck lands</b><p>Edits join the next night’s queue</p></li></ol>
+    <p class="pz-loop rv"><span aria-hidden="true">↺</span> Need an edit? Go back to the start and wait another night.</p>
+    <div class="pz-cards c3 plain rv"><div><b>Slow</b><p>Even a small edit waited for the next cycle.</p></div><div><b>Hard to scale</b><p>More clients meant hiring more designers.</p></div><div><b>One style for all</b><p>Slides matched the brand, not the executive or scientist reading them.</p></div></div>
+  </section>
+
+  <section class="pz " id="process">
+    <header class="pz-head rv"><span class="label mono">// Process</span><h2>Prototype in AI first, <span class="serif">polish in Figma last</span></h2><p>We were designing an AI product, so we used AI to design it.</p></header>
+    <div class="pz-flow rv"><div><h3>Explore quickly</h3><ol start="1"><li><b>Requirements</b><span>Needs and use cases</span></li><li><b>Benchmarking</b><span>Other AI deck tools</span></li><li><b>Design system</b><span>Started with AI</span></li><li><b>Prototypes</b><span>Claude and Figma Make</span></li></ol></div><div class="gate"><span aria-hidden="true">✓</span><b>Stakeholders agree</b><small>on a working prototype</small></div><div><h3>Polish and ship</h3><ol start="5"><li><b>Detailed design</b><span>Only what was agreed</span></li><li><b>Handover</b><span>Live prototype and Figma files</span></li><li><b>QA and release</b><span>Checked against the prototype</span></li></ol></div></div>
+  </section>
+
+  <section class="pz " id="requirements">
+    <header class="pz-head rv"><span class="label mono">// Requirements</span><h2>Agreeing what the product <span class="serif">had to do</span></h2><p>We ranked the needs with our product manager and mapped a flow for each user before drawing any screens.</p></header>
+    <div class="pz-prio rv"><div class="must"><span class="mono">Must have</span><ul><li>Read long, mixed files and track sources</li><li>Apply each client’s brand by default</li><li>Fit the deck to its audience</li><li>Edit by chat or on the slide</li></ul></div><div><span class="mono">Should have</span><ul><li>Swap layouts and templates quickly</li><li>Create posters and brochures too</li><li>Reuse slides from earlier work</li></ul></div><div><span class="mono">Could have</span><ul><li>Send a deck to experts for a final polish</li></ul></div></div>
+    <h3 class="pz-sub rv">Four people we designed for</h3>
+    <div class="pz-cards c4  rv"><div><b>Medical science liaison</b><p>Needs an advisory board deck from new research</p></div><div><b>Commercial lead</b><p>Needs a quarterly review from data and past slides</p></div><div><b>Brand manager</b><p>Needs old decks moved to a new template</p></div><div><b>Medical writer</b><p>Needs a poster or review from a paper</p></div></div>
+  </section>
+
+  <section class="pz " id="benchmarking">
+    <header class="pz-head rv"><span class="label mono">// Benchmarking</span><h2>Fast drafts were common. <span class="serif">Enterprise fit wasn’t.</span></h2></header>
+    <div class="pz-cards c3 bm rv"><div><h3>Beautiful.ai</h3><p><span class="mono ok">Does well</span>Layouts that stay neat as you edit</p><p><span class="mono">Gap for our users</span>Little domain or audience context</p></div><div><h3>Gamma</h3><p><span class="mono ok">Does well</span>Very quick first drafts</p><p><span class="mono">Gap for our users</span>Limited brand control for large companies</p></div><div><h3>Decktopus</h3><p><span class="mono ok">Does well</span>Simple pitch decks</p><p><span class="mono">Gap for our users</span>Not made for many long source files</p></div></div>
+    <p class="pz-take rv">So we focused on brand control, domain depth and audience fit.</p>
+  </section>
+
+  <section class="pz " id="system">
+    <header class="pz-head rv"><span class="label mono">// Design system</span><h2>One source <span class="serif">for every screen</span></h2><p>We generated a first version with AI, then moved its tokens into Figma.</p></header>
+    <div class="pz-sys rv"><ul class="pz-sw"><li style="background:#043561;color:#fff"><b>Navy</b><span>#043561</span></li><li style="background:#01213C;color:#fff"><b>Deep navy</b><span>#01213C</span></li><li style="background:#ECF6FD;color:#01213C"><b>Tint</b><span>#ECF6FD</span></li><li style="background:#F3F7FC;color:#01213C"><b>Mist</b><span>#F3F7FC</span></li><li style="background:#D5D7DA;color:#01213C"><b>Border</b><span>#D5D7DA</span></li><li style="background:#CDD7DF;color:#01213C"><b>Disabled</b><span>#CDD7DF</span></li></ul><div class="pz-type"><strong aria-hidden="true">Aa</strong><div><span style="font-size:28px;font-weight:700">Heading 1 · 28</span><span style="font-size:20px;font-weight:700">Heading 2 · 20</span><span style="font-size:16px">Body · 16</span><span style="font-size:12px">Caption · 12</span></div><small>Lato</small></div></div>
+  </section>
+
+  <section class="pz band tint" id="iterations">
+    <header class="pz-head rv"><span class="label mono">// Iterations</span><h2>Making a few minutes’ wait <span class="serif">feel shorter</span></h2><p>Generating a deck takes time. We prototyped four loaders and reviewed them with stakeholders.</p></header>
+    <ol class="pz-opts rv"><li class=""><div class="ld" aria-hidden="true"><p class="d tall"><i></i><u></u><u></u><u></u></p><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n"><i></i><u></u></p><p class="n"><i></i><u></u></p><em></em></div><b>1 · Expanded step</b><span>Everything is visible, but the list gets long</span></li><li class=""><div class="ld" aria-hidden="true"><p class="a tall"><i></i><u></u><u></u><u></u></p><em></em></div><b>2 · Current step only</b><span>Tidy, but you lose your place</span></li><li class=""><div class="ld" aria-hidden="true"><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n tall"><i></i><u></u><u></u></p><p class="n tall"><i></i><u></u><u></u></p><em></em></div><b>3 · Forward focus</b><span>Shows what’s next, hides what’s done</span></li><li class="chosen"><div class="ld" aria-hidden="true"><p class="d"><i></i><u></u></p><p class="d"><i></i><u></u></p><p class="a tall"><i></i><u></u><u></u><u></u></p><p class="n"><i></i><u></u></p><p class="n"><i></i><u></u></p><em></em></div><b>4 · Compact steps</b><span>Done steps shrink, the current one stays open</span></li></ol>
+    <p class="pz-cap rv">Simplified sketches of each pattern, not the final screens.</p>
+    <!-- IMAGE SLOT: assets/cases/prezent/loader-final.png -->
+    <div class="shot pz-slot rv" data-slot="loader-final">Screen to add: the final loader in the product</div>
+  </section>
+
+  <section class="pz" id="solution">
+    <header class="pz-head rv"><span class="label mono">// Solution</span><h2>From a prompt <span class="serif">to a finished deck</span></h2></header>
+    <div class="pz-feat"><div class="rv"><span class="n mono">01</span><h3>Start with a prompt</h3><p>One box takes files, links, screenshots and connected apps.</p></div>
+    <!-- IMAGE SLOT: assets/cases/prezent/prompt-box.png -->
+    <div class="shot pz-slot rv" data-slot="prompt-box">Screen to add: the prompt box</div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">02</span><h3>Edit by talking to Astrid</h3><p>Describe a change and see it on the slide. If a request is vague, Prezent’s AI assistant asks first.</p></div>
+    <!-- IMAGE SLOT: assets/cases/prezent/editor-chat.png -->
+    <div class="shot pz-slot rv" data-slot="editor-chat">Screen to add: the editor with Astrid</div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">03</span><h3>Take control when it matters</h3><p>Side panels handle layouts, visuals, charts and sources.</p></div>
+    <!-- IMAGE SLOT: assets/cases/prezent/side-panels.png -->
+    <div class="shot pz-slot rv" data-slot="side-panels">Screen to add: a side panel in use</div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">04</span><h3>Refine words in place</h3><p>Select text to shorten, expand or rephrase it.</p></div>
+    <!-- IMAGE SLOT: assets/cases/prezent/inline-edit.png -->
+    <div class="shot pz-slot rv" data-slot="inline-edit">Screen to add: text selected on a slide</div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">05</span><h3>Go beyond slides</h3><p>The same builder makes posters, brochures and diagrams.</p></div>
+    <!-- IMAGE SLOT: assets/cases/prezent/formats.png -->
+    <div class="shot pz-slot rv" data-slot="formats">Screen to add: other formats</div>
+    </div>
+  </section>
+
+  <section class="pz band dark" id="results">
+    <header class="pz-head rv"><span class="label mono">// Results</span><h2>What customers <span class="serif">got back</span></h2></header>
+    <div class="pz-nums rv"><div><b>395 hrs</b><span>saved a year at OncoHost</span></div><div><b>$675K+</b><span>saved at Workday</span></div><div><b>70%</b><span>less time on presentations at Cold Chain Technologies</span></div></div>
+    <p class="pz-cap rv">Customer stories <a href="https://www.prezent.ai/customers" target="_blank" rel="noopener">published by Prezent</a> between March and June 2025. They show the value of the wider platform and the teams behind it, not the effect of this design work alone.</p>
+  </section>
+
+  <section class="pz " id="reflection">
+    <header class="pz-head rv"><span class="label mono">// Reflection</span><h2>Looking <span class="serif">back</span></h2></header>
+    <div class="pz-cards c3 big rv"><div><span class="mono">What was hard</span><p>AI output varies, and in life sciences mistakes matter.</p><p>Every client’s template is different, and each deck still had to look right.</p></div><div><span class="mono">What we learned</span><p>People agree faster on something they can try.</p><p>Sources and human review build trust as much as speed does.</p></div><div><span class="mono">What’s next</span><p>Link every generated claim to its source.</p><p>Personalise for whole groups, not just one reader.</p></div></div>
+  </section>
+
+  <a class="next-case rv" href="case-formatting-preferences.html">
+    <span class="label mono">// Next case study</span>
+    <b>Formatting preferences that cut tickets by 80% <span class="arr">→</span></b>
+  </a>
+
+<section class="contact" id="contact">
+    <span class="label mono rv">// Let's connect</span>
+    <h2 data-split>Have something in mind? <em class="jit">Let’s shape it together.</em></h2>
+    <a class="mail rv" href="mailto:naveenbg94@gmail.com">naveenbg94@gmail.com</a>
+    <div class="socials rv">
+      <a class="btn primary" href="mailto:naveenbg94@gmail.com">Copy email <svg class="copy-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/naveen-bg" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+      <a class="btn" href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view" target="_blank" rel="noopener">View resume <span class="arr">↗</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Naveen Kumar BG</span>
+    <span>Designed &amp; built in Bengaluru ✦</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js?v=31"></script>
+</body>
+</html>
