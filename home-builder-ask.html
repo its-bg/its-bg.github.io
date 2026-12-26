@@ -37,91 +37,128 @@
     </ul>
     <div class="cols"><div><h3>Build with AI</h3><ul><li>AI product design</li><li>Conversational AI</li><li>Prototyping in code</li><li>No-code</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul></div><div><h3>Design</h3><ul><li>UX design</li><li>Product design</li><li>UI design</li><li>Design systems</li><li>Interaction design</li><li>User flows</li><li>Wireframing</li><li>Design sprints</li></ul></div><div><h3>Research</h3><ul><li>UX research</li><li>Usability testing</li><li>Data analysis</li><li>Heuristic evaluation</li><li>Competitive analysis</li><li>User personas</li><li>Journey mapping</li></ul></div><div><h3>Worked with</h3><ul><li>Ministry of Health &amp; Family Welfare</li><li>WHO</li><li>Bill &amp; Melinda Gates Foundation</li><li>WeWork</li></ul></div></div></div></section>
   <section id="hi"><h2>We’re hiring a product builder. Can we talk?</h2><div class="a"><p class="big">Yes, say hi. Happy to talk about the role, the team and what you’re building.</p><p class="reach"><a href="mailto:naveenbg94@gmail.com">naveenbg94@gmail.com</a><a href="https://www.linkedin.com/in/naveen-bg">LinkedIn</a><a href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view">Resume</a></p></div></section>
-</main>
 <button type="button" class="next">Scroll for the next question<span aria-hidden="true">↓</span></button>
+</main>
 <div class="bar" role="navigation" aria-label="Jump to a question"><span class="wave" aria-hidden="true"><i style="--h:6px;--d:-0.21s"></i><i style="--h:13px;--d:-0.31s"></i><i style="--h:16px;--d:-0.80s"></i><i style="--h:25px;--d:-1.60s"></i><i style="--h:20px;--d:-0.44s"></i><i style="--h:12px;--d:-0.55s"></i><i style="--h:7px;--d:-0.21s"></i><i style="--h:14px;--d:-1.85s"></i><i style="--h:23px;--d:-1.61s"></i><i style="--h:23px;--d:-0.39s"></i><i style="--h:15px;--d:-1.25s"></i><i style="--h:10px;--d:-1.71s"></i><i style="--h:11px;--d:-0.17s"></i><i style="--h:18px;--d:-1.34s"></i><i style="--h:21px;--d:-0.36s"></i><i style="--h:20px;--d:-0.18s"></i><i style="--h:17px;--d:-1.73s"></i><i style="--h:7px;--d:-0.60s"></i><i style="--h:14px;--d:-1.14s"></i><i style="--h:22px;--d:-1.70s"></i><i style="--h:21px;--d:-0.83s"></i><i style="--h:19px;--d:-0.86s"></i><i style="--h:11px;--d:-0.61s"></i><i style="--h:7px;--d:-0.09s"></i><i style="--h:12px;--d:-1.25s"></i><i style="--h:18px;--d:-1.07s"></i></span><a href="#building">Building right now</a><a href="#work">Selected works</a><a href="#skills">Skills and tools</a><a href="#hi">Say hi</a></div>
 <footer>© 2026 Naveen Kumar BG</footer>
 <script>
 {
-  // The page reads like a chat. You scroll as normal; when a question comes into view it fades in,
-  // dots show for a moment, then the answer fades in. Nothing moves the page except the reader.
+  // The page reads like a chat: one scroll brings one message, never more.
+  // Messages that haven't been asked yet are not on the page, so nobody can scroll past them.
   // Without JavaScript, or with reduced motion on, everything is simply visible.
-  const root = document.documentElement, parts = [...document.querySelectorAll('main section')];
+  const root = document.documentElement, body = document.body, parts = [...document.querySelectorAll('main section')];
   const links = [...document.querySelectorAll('.bar a')], next = document.querySelector('.next');
   const chat = root.classList.contains('chat');
-  let timers = [], frame = 0;
+  let shown = chat ? 0 : parts.length, timers = [], frame = 0, gliding = false, busy = false;
   const later = (f, ms) => timers.push(setTimeout(f, ms));
-  const asked = (p) => !chat || p.classList.contains('asked');
+  const room = () => root.scrollHeight - innerHeight;
+  const atBottom = () => scrollY >= room() - 40;
 
   const mark = () => {
-    const seen = parts.filter(asked), atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
+    const seen = parts.slice(0, shown), atEnd = shown === parts.length && scrollY >= room() - 4;
     const now = atEnd ? seen.at(-1) : seen.findLast((p) => p.getBoundingClientRect().top < innerHeight * .55);
     links.forEach((a) => a.getAttribute('href') === '#' + now?.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
-  const ask = (part, play) => {
-    part.classList.add('asked');
-    document.body.dataset.last = part.id;
-    if (!play) return part.classList.add('told');
-    later(() => part.classList.add('typing'), 500);
-    later(() => { part.classList.remove('typing'); part.classList.add('told'); }, 1250);
-    later(check, 1700);
-  };
-  const check = () => {
-    root.classList.toggle('moved', scrollY > 24);
-    const n = parts.findIndex((p) => !asked(p));
-    if (n > 0) {
-      const part = parts[n], q = part.firstElementChild.getBoundingClientRect(), before = parts[n - 1];
-      const passed = part.getBoundingClientRect().bottom < innerHeight * .3;
-      const ready = before.classList.contains('told') || before.getBoundingClientRect().bottom < innerHeight * .3;
-      if (passed) { ask(part, false); check(); }
-      else if (ready && scrollY > 24 && q.top < innerHeight * .84) ask(part, true);
-    }
-    mark();
-  };
-  // A slow, soft glide, used only when someone clicks. Any scroll of their own stops it.
+  // A slow, soft glide that brings the new message into view.
   const glide = (part) => {
     cancelAnimationFrame(frame);
-    const from = scrollY, to = Math.min(from + part.getBoundingClientRect().top, root.scrollHeight - innerHeight);
-    const time = Math.min(1500, 800 + Math.abs(to - from) * .22);
+    const from = scrollY, to = Math.min(from + part.getBoundingClientRect().top, room());
+    const time = Math.min(1500, 900 + Math.abs(to - from) * .3);
     let t0 = 0;
+    gliding = true;
     const step = (t) => {
       t0 ||= t;
       const x = Math.min(1, (t - t0) / time);
-      scrollTo(0, from + (to - from) * (x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2));
-      if (x < 1) frame = requestAnimationFrame(step);
+      scrollTo(0, from + (to - from) * (1 - Math.cos(Math.PI * x)) / 2);
+      if (x < 1) frame = requestAnimationFrame(step); else gliding = false;
     };
     frame = requestAnimationFrame(step);
   };
+  const show = (play) => {
+    const part = parts[shown++];
+    part.classList.remove('off');
+    body.dataset.last = part.id;
+    root.classList.toggle('done', shown === parts.length);
+    if (!play) return part.classList.add('asked', 'told');
+    busy = true;
+    root.classList.add('busy');
+    part.offsetWidth;
+    const wait = shown > 1 ? 300 : 0;
+    if (wait) glide(part);
+    later(() => part.classList.add('asked'), wait);
+    later(() => part.classList.add('typing'), wait + 550);
+    later(() => { part.classList.remove('typing'); part.classList.add('told'); }, wait + 1250);
+    later(() => { busy = false; root.classList.remove('busy'); mark(); }, wait + 1500);
+  };
+  const advance = () => { if (!busy && !gliding && shown < parts.length) show(true); };
+  const finish = () => {
+    timers.forEach(clearTimeout); timers = []; busy = false;
+    root.classList.remove('busy');
+    parts.slice(0, shown).forEach((p) => { p.classList.remove('typing'); p.classList.add('asked', 'told'); });
+  };
   const start = () => {
-    cancelAnimationFrame(frame);
-    timers.forEach(clearTimeout); timers = [];
+    cancelAnimationFrame(frame); gliding = false;
+    finish();
     root.classList.add('still');
-    parts.forEach((p) => p.classList.remove('asked', 'typing', 'told'));
-    document.body.dataset.last = 'who';
+    parts.forEach((p) => { p.classList.remove('asked', 'told'); p.classList.add('off'); });
+    shown = 0;
     scrollTo(0, 0);
     root.offsetWidth;
     root.classList.remove('still');
-    later(() => ask(parts[0], true), 250);
-    check();
+    later(() => show(true), 300);
+    mark();
   };
 
   if (chat) {
-    ['wheel', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, () => cancelAnimationFrame(frame), { passive: true }));
+    // One gesture is a run of wheel events. A trackpad keeps sending fading events after the fingers lift,
+    // so a new gesture is either a pause, or strength clearly rising again (three events in a row).
+    // What it does is decided once, when it begins: at the end of the conversation it brings
+    // the next message, anywhere else it scrolls the page.
+    let last = -1e4, held = false, weakest = 0, rising = 0;
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return;
+      const size = Math.abs(e.deltaY), pause = e.timeStamp - last > 220;
+      last = e.timeStamp;
+      rising = !pause && size > weakest * 2 + 8 ? rising + 1 : 0;
+      const free = !gliding && !busy, fresh = pause || (rising > 2 && free);
+      if (fresh) weakest = size; else if (!rising) weakest = Math.min(weakest, size);
+      if (fresh) {
+        rising = 0;
+        held = !free || (e.deltaY > 0 && atBottom() && shown < parts.length);
+        if (held) advance();
+      }
+      if (held || gliding) e.preventDefault();
+    }, { passive: false });
+    addEventListener('keydown', (e) => {
+      if (!['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) || (e.key === ' ' && e.target.closest('a, button'))) return;
+      if (gliding) return e.preventDefault();
+      if (!e.repeat && atBottom() && shown < parts.length) { e.preventDefault(); advance(); }
+    });
+    let y = 0, low = false, used = false;
+    addEventListener('touchstart', (e) => { y = e.touches[0].clientY; low = atBottom(); used = false; }, { passive: true });
+    addEventListener('touchmove', (e) => {
+      if (low && !used && y - e.touches[0].clientY > 30) { used = true; advance(); }
+      if ((used || gliding) && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    next.addEventListener('click', advance);
     links.forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       const n = parts.findIndex((p) => p.id === a.hash.slice(1));
-      parts.slice(0, n).forEach((p) => { if (!asked(p)) ask(p, false); });
-      glide(parts[n]);
+      if (n < shown) return glide(parts[n]);
+      finish();
+      while (shown < n) show(false);
+      show(true);
     }));
-    next.addEventListener('click', () => glide(parts[1]));
     document.querySelector('nav a').addEventListener('click', (e) => { e.preventDefault(); start(); });
-    addEventListener('scroll', check, { passive: true });
-    addEventListener('resize', check);
-    if (scrollY > 24) { ask(parts[0], false); check(); } else later(() => ask(parts[0], true), 350);
-  } else {
-    addEventListener('scroll', mark, { passive: true });
-    mark();
+    // Coming back from a case study keeps the conversation where it was.
+    let kept = 0;
+    try { kept = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? +sessionStorage.getItem('asked') : 0; } catch {}
+    addEventListener('pagehide', () => { try { sessionStorage.setItem('asked', shown); } catch {} });
+    parts.forEach((p) => p.classList.add('off'));
+    if (kept) while (shown < kept) show(false); else later(() => show(true), 350);
   }
+  addEventListener('scroll', mark, { passive: true });
+  mark();
 }
 </script>
 </body>
