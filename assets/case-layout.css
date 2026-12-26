@@ -113,7 +113,9 @@
 /* the result is the one section that stands out */
 .cs-main > section.cs-result { background: var(--panel); border-radius: 24px; padding: clamp(28px, 4vw, 52px); margin-bottom: var(--gap); }
 .cs-main .pz-nums b { font-size: clamp(40px, 4.6vw, 62px); } .cs-main .pz-nums span { font-size: 16px; line-height: 1.45; }
-.cs .next-case { margin-top: 0; border-radius: 20px; }
+/* the divider stops with the last section, then a clear gap marks the end of the case study */
+.cs-main > section:last-child { padding-bottom: 0; }
+.cs .next-case { margin-top: clamp(80px, 9vw, 128px); border-radius: 20px; }
 
 @media (max-width: 1240px) { .cs-main .pz-cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1040px) {
