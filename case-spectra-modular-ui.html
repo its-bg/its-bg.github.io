@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
 <script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="assets/site.css?v=42">
+<link rel="stylesheet" href="assets/case-layout.css?v=5">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -37,243 +38,107 @@
   </div>
 </nav>
 
-<main class="wrap" id="top">
+<main class="wrap cs" id="top">
   <header class="page-head">
     <a class="back rv" href="work.html">← All work</a>
     <div class="top mono rv"><span class="chip">Augnito.ai</span></div>
     <h1 data-split>Modernizing Spectra with a modular UI</h1>
     <p class="lede-lg rv">A cross-platform redesign and design guidelines that sped up design and development, modernised Augnito Spectra and strengthened the brand.</p>
+    <ul class="cs-tags rv" aria-label="Topics"><li>Healthtech</li><li>Design system</li><li>Cross-platform</li></ul>
   </header>
 
-  <dl class="case-meta rv">
+  <dl class="cs-facts rv">
     <div><dt>Role</dt><dd>Product Designer</dd></div>
     <div><dt>Company</dt><dd>Augnito.ai</dd></div>
     <div><dt>Team</dt><dd>2 designers, 1 product manager, 1 developer</dd></div>
     <div><dt>Platforms</dt><dd>Windows, Web, Chrome plugin and Android</dd></div>
   </dl>
 
-  <figure class="fig hero-fig rv"><img src="assets/cases/spectra/cover.svg" alt="Collage of redesigned Augnito Spectra screens and design guidelines" loading="eager"></figure>
+  <figure class="fig hero-fig rv"><img src="assets/cases/spectra/cover.svg" width="1160" height="609" alt="Collage of redesigned Augnito Spectra screens and design guidelines" loading="eager"></figure>
 
-  <section class="story rv">
-    <span class="label mono">// At a glance</span>
-    <div class="prose">
-      <p><strong>Problem:</strong> Spectra had no UI guidelines, an inconsistent information architecture across platforms and an outdated, non-modular interface. That slowed the team down and made the product look behind its competitors.</p>
-      <p><strong>What I did:</strong> With a fellow designer, I audited every screen across 4 platforms, rebuilt the information architecture, defined a grid and style guide with reusable components, and redesigned the Windows app and Chrome plugin.</p>
-      <p><strong>Result:</strong> Design-to-implementation time dropped by 30%, with one consistent experience across platforms.</p>
-      <div class="outcomes"><div><b>−30%</b><span>design-to-implementation time</span></div><div><b>4</b><span>platforms audited and aligned</span></div><div><b>1</b><span>shared set of guidelines and components</span></div></div>
+  <div class="cs-body">
+  <aside class="cs-side"></aside>
+  <div class="cs-main">
+  <section class="pz" id="summary" data-toc="TLDR">
+    <header class="pz-head rv"><span class="label mono">00 · TLDR</span><h2>The short version</h2></header>
+    <div class="pz-cards c3 big long rv"><div><span class="mono">Problem</span><p>Spectra had no UI guidelines, an inconsistent information architecture across platforms and an outdated, non-modular interface. That slowed the team down and made the product look behind its competitors.</p></div><div><span class="mono">What I did</span><p>With a fellow designer, I audited every screen across 4 platforms, rebuilt the information architecture, defined a grid and style guide with reusable components, and redesigned the Windows app and Chrome plugin.</p></div><div><span class="mono">Result</span><p>Design-to-implementation time dropped by 30%, with one consistent experience across platforms.</p></div></div>
+    <div class="outcomes rv"><div><b>−30%</b><span>design-to-implementation time</span></div><div><b>4</b><span>platforms audited and aligned</span></div><div><b>1</b><span>shared set of guidelines and components</span></div></div>
+  </section>
+
+  <section class="pz" id="problem" data-toc="The problem">
+    <header class="pz-head rv"><span class="label mono">01 · The problem</span><h2>Four platforms, <span class="serif">no shared guidelines</span></h2><p>Augnito is an AI-driven speech-to-text startup offering enterprise-grade clinical documentation solutions. Augnito Spectra lets clinicians dictate reports instead of typing them.</p></header>
+    <div class="pz-cards c3 rv"><div><b>No standards</b><p>No standard UI guidelines, which slowed down both design and development.</p></div><div><b>Inconsistent structure</b><p>An inconsistent information architecture across the Spectra suite, which made it look unprofessional and hard to scale.</p></div><div><b>Outdated look</b><p>An outdated, non-modular UI that weakened the brand and left the product behind competitors.</p></div></div>
+    <h3 class="pz-sub rv">What we set out to do</h3>
+    <div class="pz-cards c3 plain rv"><div><b>Work faster</b><p>Speed up design and development with standard guidelines and reusable components.</p></div><div><b>Be consistent</b><p>Give users a consistent experience across all applications by standardising the information architecture.</p></div><div><b>Look modern</b><p>Revamp the Spectra suite with a modular, modern design for a consistent UI and UX.</p></div></div>
+    <p class="pz-take rv">No functional changes were made in this redesign, so the core features and functionality stayed intact.</p>
+  </section>
+
+  <section class="pz" id="audit" data-toc="Audit">
+    <header class="pz-head rv"><span class="label mono">02 · Audit</span><h2>Starting with <span class="serif">what existed</span></h2><p>We gathered screenshots of every screen across all 4 platforms.</p></header>
+    <ol class="cs-chips rv"><li>Windows</li><li>Web</li><li>Chrome plugin</li><li>Android</li></ol>
+    <div class="pz-cards c3 rv"><div><b>Hard to find things</b><p>An inconsistent IA across platforms made it hard for new users to find content and features.</p></div><div><b>Dated</b><p>The user interface looked outdated.</p></div><div><b>Inconsistent</b><p>Colours, typography, buttons and layout were significantly inconsistent.</p></div></div>
+  </section>
+
+  <section class="pz" id="structure" data-toc="Information architecture">
+    <header class="pz-head rv"><span class="label mono">03 · Information architecture</span><h2>Restructuring how <span class="serif">features are found</span></h2><p>I analysed the existing structure first, which was key to understanding how to optimise it.</p></header>
+    <figure class="fig cs-flat rv"><img src="assets/cases/spectra/ia-old.svg" width="1153" height="421" alt="Existing menu structure across Augnito applications" loading="lazy"><figcaption>The existing structure.</figcaption></figure>
+    <h3 class="pz-sub rv">The new IA was optimised for</h3>
+    <div class="pz-cards c3 plain rv"><div><b>Discovery</b><p>Better categorisation and discovery of features</p></div><div><b>Consistency</b><p>Consistency across platforms</p></div><div><b>Scale</b><p>Future scalability</p></div></div>
+    <figure class="fig cs-flat rv"><img src="assets/cases/spectra/ia-new.svg" width="1160" height="491" alt="New information architecture grouped into clear categories" loading="lazy"><figcaption>The new structure.</figcaption></figure>
+    <div class="pz-feat"><div class="rv"><span class="n mono">3.1</span><h3>One window for what’s used most</h3><p>With the new IA, we explored multiple options. We decided to keep the most-used features, Settings and Tools, in one single window. Everything else, like command help, network health, about us, subscriptions and report issue, opens in its own window.</p></div>
     </div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Context</span>
-    <div class="prose">
-      <h4>What is Augnito?</h4>
-      <p>An AI-driven speech-to-text startup offering enterprise-grade clinical documentation solutions.</p>
-      <h4>What is Augnito Spectra?</h4>
-      <p>A product of Augnito that lets clinicians dictate reports instead of typing them.</p>
-    </div>
+  <section class="pz" id="guidelines" data-toc="Design guidelines">
+    <header class="pz-head rv"><span class="label mono">04 · Design guidelines</span><h2>A grid and style guide <span class="serif">built for reuse</span></h2><p>I started by defining the grid construction of the window, then moved on to the style guide, keeping the brand colours intact.</p></header>
+    <figure class="fig cs-shot light rv"><img src="assets/cases/spectra/grid.svg" width="1208" height="991" alt="Window grid with header, navigation panel, body, footer and modal sizes" loading="lazy"></figure>
+    <div class="pz-cards c2 plain rv"><div><b>Container</b><p>800 × 640px, with a 200 × 600px navigation panel and 24px padding</p></div><div><b>Header and footer</b><p>Header 40px, footer 32px, with 16px padding</p></div></div>
+    <figure class="fig cs-flat rv"><img src="assets/cases/spectra/styleguide.svg" width="1280" height="1410" alt="Style guide: colours, typography, buttons, form elements and components" loading="lazy"><figcaption>The style guide: colours, typography, buttons and form elements.</figcaption></figure>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// The problems</span>
-    <div class="prose">
-      <ul>
-        <li>No standard UI guidelines, which slowed down both design and development.</li>
-        <li>An inconsistent information architecture across the Spectra suite, which made it look unprofessional and hard to scale.</li>
-        <li>An outdated, non-modular UI that weakened the brand and left the product behind competitors.</li>
-      </ul>
+  <section class="pz" id="windows" data-toc="Windows app">
+    <header class="pz-head rv"><span class="label mono">05 · Windows app</span><h2>Clean, minimal <span class="serif">and a little edgy</span></h2><p>Here are a few important screens, before and after.</p></header>
+    <div class="pz-cards c3 rv"><div><b>Clean</b><p>A clean, minimal approach, because it’s a productivity tool for doctors.</p></div><div><b>Modern</b><p>An edgy look to match the cutting-edge technology: sharp enough to feel modern, but not too round, so it stays friendly.</p></div><div><b>Calm</b><p>The old design used high contrast everywhere; now action buttons stand out while the rest stays low contrast.</p></div></div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">5.1</span><h3>Login screen</h3></div>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/login-before.svg" width="423" height="310" alt="Old login with credentials and a QR code side by side" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/login-after.svg" width="569" height="303" alt="New login with voice-wave artwork and a Scan QR link" loading="lazy"></div></figure></div>
+    <ul class="rv cs-list"><li>Removed the QR code from the main login screen to reduce clutter. It’s now available on request, since only a small group of users needed it.</li><li>Carried the voice-wave artwork over from the website to reinforce the visual identity and brand.</li></ul>
     </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">5.2</span><h3>The main menu</h3></div>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/menu-before.svg" width="355" height="340" alt="Old widget menu with a flat list of items" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/menu-after.svg" width="352" height="384" alt="New widget menu grouped into Account, Settings, Tools and Help" loading="lazy"></div></figure></div>
+    <ul class="rv cs-list"><li>Introduced new categories, Account, Tools and Help, so users can find what they need more easily.</li><li>Account and help features used to sit under Settings; they now have their own categories.</li><li>Added submenus so users can jump straight to the feature they need.</li></ul>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">5.3</span><h3>General settings panel</h3></div>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/settings-before.svg" width="578" height="448" alt="Old general settings list" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/settings-after.svg" width="555" height="452" alt="New Settings and Tools window with general settings" loading="lazy"></div></figure></div>
+    <ul class="rv cs-list"><li>A clean, minimal look suited to a productivity tool.</li><li>Only action buttons are high contrast now, which improves clarity and hierarchy.</li><li>Better categorisation of features, ready to scale.</li><li>Fewer clicks for common actions.</li></ul>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">5.4</span><h3>Audio settings</h3></div>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/audio-before.svg" width="578" height="448" alt="Old audio settings screen" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><div class="ba-img"><img src="assets/cases/spectra/audio-after.svg" width="558" height="453" alt="New audio settings with an audio level meter" loading="lazy"></div></figure></div>
+    <ul class="rv cs-list"><li>Decluttered the UI by separating labels and their controls into separate containers.</li><li>Showed the system audio level visually, split into three clear ranges that are easy to read.</li></ul>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">5.5</span><h3>Macro creation flow</h3><p>Three steps: an empty state, adding a macro and the saved list.</p></div>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Empty state</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-b1.svg" width="530" height="399" alt="Old empty macros screen" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Empty state</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-a1.svg" width="558" height="453" alt="New empty macros screen" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Adding a macro</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-b2.svg" width="530" height="397" alt="Old create macro form" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Adding a macro</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-a2.svg" width="558" height="453" alt="New add macro window" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Saved list</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-b3.svg" width="530" height="398" alt="Old macro list after creating a macro" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Saved list</figcaption><div class="ba-img"><img src="assets/cases/spectra/macro-a3.svg" width="558" height="453" alt="New macro list with edit and delete options" loading="lazy"></div></figure></div>
+    </div>
+    <p class="pz-take rv">The toughest part was designing a UI that adapts seamlessly to Windows, the Chrome plugin and the Web, and thoughtful design made it work.</p>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Objective</span>
-    <div class="prose">
-      <ul>
-        <li>Speed up design and development with standard guidelines and reusable components.</li>
-        <li>Give users a consistent experience across all applications by standardising the information architecture.</li>
-        <li>Revamp the Spectra suite with a modular, modern design for a consistent UI and UX.</li>
-      </ul>
-      <p class="note">No functional changes were made in this redesign, so the core features and functionality stayed intact.</p>
-    </div>
+  <section class="pz" id="chrome" data-toc="Chrome plugin">
+    <header class="pz-head rv"><span class="label mono">06 · Chrome plugin</span><h2>The same system <span class="serif">in the browser</span></h2><p>A few important Chrome plugin screens, before and after.</p></header>
+    <div class="ba-grid cs-ba rv"><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Login</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-login-before.svg" width="469" height="302" alt="Old Chrome plugin login" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Login</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-login-after.svg" width="578" height="346" alt="New Chrome plugin login" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Home</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-home-before.svg" width="458" height="302" alt="Old Chrome plugin home" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Home</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-home-after.svg" width="578" height="346" alt="New Chrome plugin home" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Macros</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-macros-before.svg" width="458" height="302" alt="Old Chrome plugin macros" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Macros</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-macros-after.svg" width="577" height="346" alt="New Chrome plugin macros" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-before">Before</span>Vocabulary</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-vocab-before.svg" width="471" height="302" alt="Old Chrome plugin vocabulary" loading="lazy"></div></figure><figure class="ba-card"><figcaption><span class="tag-after">After</span>Vocabulary</figcaption><div class="ba-img"><img src="assets/cases/spectra/chrome-vocab-after.svg" width="577" height="346" alt="New Chrome plugin vocabulary" loading="lazy"></div></figure></div>
+    <p class="pz-take rv">The design handover went smoothly, with all assets and specs delivered, and the designs are now fully implemented as intended.</p>
   </section>
 
-  <!-- AUDIT & IA -->
-  <section class="story rv">
-    <span class="label mono">// Audit</span>
-    <div class="prose">
-      <h3>Starting with what existed</h3>
-      <p>We gathered screenshots of every screen across all 4 platforms: Windows, Web, Chrome plugin and Android.</p>
-      <ol class="focus four"><li><span>01</span>Windows</li><li><span>02</span>Web</li><li><span>03</span>Chrome plugin</li><li><span>04</span>Android</li></ol>
-      <h4>What stood out</h4>
-      <ul>
-        <li>An inconsistent IA across platforms made it hard for new users to find content and features.</li>
-        <li>The user interface looked outdated.</li>
-        <li>Colours, typography, buttons and layout were significantly inconsistent.</li>
-      </ul>
-    </div>
+  <section class="pz cs-result" id="results" data-toc="The result">
+    <header class="pz-head rv"><span class="label mono">07 · The result</span><h2>Faster to build, <span class="serif">consistent to use</span></h2></header>
+    <div class="cs-split rv"><div class="pz-nums"><div><b>−30%</b><span>design-to-implementation time</span></div></div><ul class="cs-list"><li><strong>Faster delivery:</strong> standard components and patterns cut design-to-implementation time by 30%, speeding up the product cycle.</li><li><strong>Consistency:</strong> shared guidelines and reusable components gave users one consistent experience across all platforms and strengthened the brand’s visual identity.</li><li><strong>Satisfaction:</strong> general feedback sessions showed users were happier; both users and internal teams appreciated the consistency and improved usability.</li></ul></div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Information architecture</span>
-    <div class="prose">
-      <h3>Restructuring how features are found</h3>
-      <p>I analysed the existing structure first, which was key to understanding how to optimise it.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/spectra/ia-old.svg" alt="Existing menu structure across Augnito applications" loading="lazy"><figcaption>The existing structure.</figcaption></figure>
-    <div class="prose">
-      <h4>The new IA was optimised for</h4>
-      <ul><li>Better categorisation and discovery of features</li><li>Consistency across platforms</li><li>Future scalability</li></ul>
-    </div>
-    <figure class="fig span"><img src="assets/cases/spectra/ia-new.svg" alt="New information architecture grouped into clear categories" loading="lazy"><figcaption>The new structure.</figcaption></figure>
+  <section class="pz" id="reflection" data-toc="What I learned">
+    <header class="pz-head rv"><span class="label mono">08 · What I learned</span><h2>Looking <span class="serif">back</span></h2></header>
+    <div class="pz-cards c2 big long rv"><div><span class="mono">What I learned</span><p><strong>Structure before style.</strong> Fixing the information architecture first made the visual redesign much easier to scale.</p><p><strong>Constraints help.</strong> Keeping functionality unchanged let us focus purely on clarity and consistency.</p></div><div><span class="mono">What I’d do next</span><p>Turn the guidelines into a shared component library in code, so new screens stay consistent by default.</p><p>Measure task time on key flows before and after, to back up the satisfaction feedback with numbers.</p></div></div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Iterations</span>
-    <div class="prose">
-      <h3>One window for what’s used most</h3>
-      <p>With the new IA, we explored multiple options. We decided to keep the most-used features, Settings and Tools, in one single window. Everything else, like command help, network health, about us, subscriptions and report issue, opens in its own window.</p>
-    </div>
-  </section>
-
-  <!-- GUIDELINES -->
-  <section class="story rv">
-    <span class="label mono">// Design guidelines</span>
-    <div class="prose">
-      <h3>A grid and style guide built for reuse</h3>
-      <p>I started by defining the grid construction of the window, then moved on to the style guide, keeping the brand colours intact.</p>
-      <ul><li><strong>Container:</strong> 800 × 640px, with a 200 × 600px navigation panel and 24px padding</li><li><strong>Header:</strong> 40px, <strong>footer:</strong> 32px, with 16px padding</li></ul>
-    </div>
-    <figure class="fig span"><img src="assets/cases/spectra/grid.svg" alt="Window grid with header, navigation panel, body, footer and modal sizes" loading="lazy"></figure>
-    <figure class="fig span"><img src="assets/cases/spectra/styleguide.svg" alt="Style guide: colours, typography, buttons, form elements and components" loading="lazy"><figcaption>The style guide: colours, typography, buttons and form elements.</figcaption></figure>
-  </section>
-
-  <!-- VISUAL DESIGN: WINDOWS -->
-  <section class="story rv">
-    <span class="label mono">// Visual design · Windows</span>
-    <div class="prose">
-      <h3>Clean, minimal and a little edgy</h3>
-      <ul>
-        <li>A clean, minimal approach, because it’s a productivity tool for doctors.</li>
-        <li>An edgy look to match the cutting-edge technology: sharp enough to feel modern, but not too round, so it stays friendly.</li>
-        <li>The old design used high contrast everywhere; now action buttons stand out while the rest stays low contrast.</li>
-      </ul>
-      <p>Here are a few important screens, before and after.</p>
-    </div>
-  </section>
-
-  <section class="story cont rv">
-    <span class="label mono">// 01 · Login</span>
-    <div class="prose"><h3>Login screen</h3></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><img src="assets/cases/spectra/login-before.svg" alt="Old login with credentials and a QR code side by side" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><img src="assets/cases/spectra/login-after.svg" alt="New login with voice-wave artwork and a Scan QR link" loading="lazy"></figure>
-    </div>
-    <div class="prose"><ul>
-      <li>Removed the QR code from the main login screen to reduce clutter. It’s now available on request, since only a small group of users needed it.</li>
-      <li>Carried the voice-wave artwork over from the website to reinforce the visual identity and brand.</li>
-    </ul></div>
-  </section>
-
-  <section class="story cont rv">
-    <span class="label mono">// 02 · Main menu</span>
-    <div class="prose"><h3>The main menu</h3></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><img src="assets/cases/spectra/menu-before.svg" alt="Old widget menu with a flat list of items" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><img src="assets/cases/spectra/menu-after.svg" alt="New widget menu grouped into Account, Settings, Tools and Help" loading="lazy"></figure>
-    </div>
-    <div class="prose"><ul>
-      <li>Introduced new categories, Account, Tools and Help, so users can find what they need more easily.</li>
-      <li>Account and help features used to sit under Settings; they now have their own categories.</li>
-      <li>Added submenus so users can jump straight to the feature they need.</li>
-    </ul></div>
-  </section>
-
-  <section class="story cont rv">
-    <span class="label mono">// 03 · Settings</span>
-    <div class="prose"><h3>General settings panel</h3></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><img src="assets/cases/spectra/settings-before.svg" alt="Old general settings list" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><img src="assets/cases/spectra/settings-after.svg" alt="New Settings and Tools window with general settings" loading="lazy"></figure>
-    </div>
-    <div class="prose"><ul>
-      <li>A clean, minimal look suited to a productivity tool.</li>
-      <li>Only action buttons are high contrast now, which improves clarity and hierarchy.</li>
-      <li>Better categorisation of features, ready to scale.</li>
-      <li>Fewer clicks for common actions.</li>
-    </ul></div>
-  </section>
-
-  <section class="story cont rv">
-    <span class="label mono">// 04 · Audio</span>
-    <div class="prose"><h3>Audio settings</h3></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><img src="assets/cases/spectra/audio-before.svg" alt="Old audio settings screen" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><img src="assets/cases/spectra/audio-after.svg" alt="New audio settings with an audio level meter" loading="lazy"></figure>
-    </div>
-    <div class="prose"><ul>
-      <li>Decluttered the UI by separating labels and their controls into separate containers.</li>
-      <li>Showed the system audio level visually, split into three clear ranges that are easy to read.</li>
-    </ul></div>
-  </section>
-
-  <section class="story cont rv">
-    <span class="label mono">// 05 · Macros</span>
-    <div class="prose"><h3>Macro creation flow</h3><p>Three steps: an empty state, adding a macro and the saved list.</p></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span></figcaption><img src="assets/cases/spectra/macro-b1.svg" alt="Old empty macros screen" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span></figcaption><img src="assets/cases/spectra/macro-a1.svg" alt="New empty macros screen" loading="lazy"></figure>
-      <figure class="ba-card"><img src="assets/cases/spectra/macro-b2.svg" alt="Old create macro form" loading="lazy"></figure>
-      <figure class="ba-card"><img src="assets/cases/spectra/macro-a2.svg" alt="New add macro window" loading="lazy"></figure>
-      <figure class="ba-card"><img src="assets/cases/spectra/macro-b3.svg" alt="Old macro list after creating a macro" loading="lazy"></figure>
-      <figure class="ba-card"><img src="assets/cases/spectra/macro-a3.svg" alt="New macro list with edit and delete options" loading="lazy"></figure>
-    </div>
-    <div class="callout span"><span aria-hidden="true">💥</span><p>The toughest part was designing a UI that adapts seamlessly to Windows, the Chrome plugin and the Web, and thoughtful design made it work.</p></div>
-  </section>
-
-  <!-- VISUAL DESIGN: CHROME -->
-  <section class="story rv">
-    <span class="label mono">// Visual design · Chrome plugin</span>
-    <div class="prose"><h3>The same system in the browser</h3><p>A few important Chrome plugin screens, before and after.</p></div>
-    <div class="ba-grid plain span">
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>Login</figcaption><img src="assets/cases/spectra/chrome-login-before.svg" alt="Old Chrome plugin login" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Login</figcaption><img src="assets/cases/spectra/chrome-login-after.svg" alt="New Chrome plugin login" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>Home</figcaption><img src="assets/cases/spectra/chrome-home-before.svg" alt="Old Chrome plugin home" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Home</figcaption><img src="assets/cases/spectra/chrome-home-after.svg" alt="New Chrome plugin home" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>Macros</figcaption><img src="assets/cases/spectra/chrome-macros-before.svg" alt="Old Chrome plugin macros" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Macros</figcaption><img src="assets/cases/spectra/chrome-macros-after.svg" alt="New Chrome plugin macros" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-before">Before</span>Vocabulary</figcaption><img src="assets/cases/spectra/chrome-vocab-before.svg" alt="Old Chrome plugin vocabulary" loading="lazy"></figure>
-      <figure class="ba-card"><figcaption><span class="tag-after">After</span>Vocabulary</figcaption><img src="assets/cases/spectra/chrome-vocab-after.svg" alt="New Chrome plugin vocabulary" loading="lazy"></figure>
-    </div>
-    <div class="callout span"><span aria-hidden="true">✅</span><p>The design handover went smoothly, with all assets and specs delivered, and the designs are now fully implemented as intended.</p></div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Results</span>
-    <div class="prose">
-      <div class="outcomes"><div><b>−30%</b><span>design-to-implementation time</span></div></div>
-      <ul>
-        <li><strong>Faster delivery:</strong> standard components and patterns cut design-to-implementation time by 30%, speeding up the product cycle.</li>
-        <li><strong>Consistency:</strong> shared guidelines and reusable components gave users one consistent experience across all platforms and strengthened the brand’s visual identity.</li>
-        <li><strong>Satisfaction:</strong> general feedback sessions showed users were happier; both users and internal teams appreciated the consistency and improved usability.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Reflection</span>
-    <div class="prose">
-      <h4>What I learned</h4>
-      <ul>
-        <li><strong>Structure before style.</strong> Fixing the information architecture first made the visual redesign much easier to scale.</li>
-        <li><strong>Constraints help.</strong> Keeping functionality unchanged let us focus purely on clarity and consistency.</li>
-      </ul>
-      <h4>What I’d do next</h4>
-      <ul>
-        <li>Turn the guidelines into a shared component library in code, so new screens stay consistent by default.</li>
-        <li>Measure task time on key flows before and after, to back up the satisfaction feedback with numbers.</li>
-      </ul>
-    </div>
-  </section>
+  </div>
+  </div>
 
   <a class="next-case rv" href="case-prezent-ai-builder.html">
     <span class="label mono">// Next case study</span>
@@ -298,6 +163,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/case-layout.js?v=3"></script>
 <script src="assets/site.js?v=31"></script>
 </body>
 </html>

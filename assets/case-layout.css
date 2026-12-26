@@ -42,6 +42,7 @@
 .cs-main { --band: var(--bg); }
 .cs-main .pz-head { gap: 18px; }
 .cs-main .pz-head h2 { font-size: clamp(32px, 3.7vw, 48px); line-height: 1.06; max-width: 20ch; }
+.cs-main .pz-head h2 .serif { display: inline-block; }
 .cs-main .pz-head p { font-size: 18px; line-height: 1.6; max-width: 58ch; }
 .cs-main .pz-sub { font-size: 22px; margin: 20px 0 -8px; }
 
@@ -64,11 +65,50 @@
 /* screens sit on one quiet panel */
 .cs-main .pz-feat { padding: 0; border: 0; gap: 28px; }
 .cs-main .pz-feat + .pz-feat { margin-top: 48px; }
+.cs-main > section > :not(.pz-head):not(.pz-feat) + .pz-feat { margin-top: 32px; }
 .cs-main .pz-feat > .rv:first-child { grid-template-columns: 1fr; gap: 10px; }
 .cs-main .pz-feat h3 { font-size: 26px; } .cs-main .pz-feat p { font-size: 18px; line-height: 1.6; max-width: 58ch; }
 .cs-main .pz-shot, .cs-main .pz-shot.navy, :root[data-theme="dark"] .cs-main .pz-shot:not(.navy) { background: var(--panel); border-radius: 20px; padding: clamp(18px, 4vw, 52px); }
 .cs-main .pz-shot img { border-radius: 10px; box-shadow: 0 0 0 1px rgba(18,18,20,.07), 0 18px 40px -24px rgba(18,18,20,.35); }
 .cs-main .pz-slot { border-radius: 20px; }
+
+/* text, lists and cards used by the longer case studies */
+.cs-main .pz-cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-main .pz-cards.long p { font-size: 16px; line-height: 1.55; } .cs-main .pz strong, .cs-main strong { color: var(--ink); font-weight: 500; }
+.cs-main .pz-cards.long > div { gap: 12px; } .cs-main .pz-cards.long .mono { margin-bottom: 2px; }
+.cs-main .pz-cards.bm p:not(:has(.mono)) { padding-top: 0; border-top: 0; }
+.cs-main .cs-text { font-size: 18px; line-height: 1.6; max-width: 58ch; }
+.cs-list { list-style: none; display: grid; gap: 12px; max-width: 66ch; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+.cs-list li { position: relative; padding-left: 20px; }
+.cs-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.pz-cards .cs-list, .obs-grid .cs-list { font-size: 16px; gap: 10px; }
+.cs-goal { display: grid; gap: 14px; margin-top: 12px; } .cs-goal .pz-take { max-width: 34ch; } .cs-goal .cs-list { margin-top: 6px; }
+.cs-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-chips li { padding: 10px 16px; border-radius: 999px; background: var(--panel); font-size: 16px; line-height: 1.3; }
+.cs-main .outcomes { margin: 0; } .cs-main .outcomes div { background: none; border: 0; padding: 0; }
+.cs-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cs-options > div { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); display: grid; gap: 12px; align-content: start; }
+.cs-options b { font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; } .cs-options p { font-size: 16px; line-height: 1.5; } .cs-options .why { font-size: 15px; }
+.cs-options .chosen { border: 2px solid var(--accent); padding: 23px; } .pz .cs-options .chosen .mono { color: var(--accent); }
+.cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px 40px; align-items: start; }
+.cs-split .pz-nums { grid-template-columns: 1fr; }
+
+/* images: cs-shot sits on the quiet panel, cs-flat fills the column */
+.cs-main .cs-shot { gap: 14px; }
+.cs-main .cs-shot img { box-sizing: border-box; background: var(--panel); border-radius: 20px; padding: clamp(14px, 3vw, 40px); }
+/* pictures with dark labels drawn in keep a light panel in dark mode */
+:root[data-theme="dark"] .cs-main .cs-shot.light img { background: #e9e8e4; }
+.cs-main .cs-shot.mid img { padding-inline: clamp(14px, 11vw, 150px); }
+.cs-main .cs-shot.small img { padding-inline: clamp(14px, 18vw, 240px); }
+.cs-main .cs-flat img { border-radius: 20px; }
+.cs-main .cs-flat figcaption, .cs-main .cs-shot figcaption { padding-inline: 2px; }
+.cs .page-head + .cs-facts + .hero-fig > img { border-radius: 20px; }
+.cs-main :is(.ba-grid, .obs-grid) { margin-top: 0; } .cs-main .ba-grid.one { grid-template-columns: 1fr; }
+.cs-main .cs-ba { gap: 28px 20px; } .cs-main .cs-ba .ba-card { padding: 0; border: 0; background: none; gap: 12px; border-radius: 0; grid-template-rows: auto 1fr; }
+.cs-main .cs-ba figcaption { display: flex; gap: 10px; align-items: baseline; font-size: 16px; }
+.cs-main .cs-ba .ba-img { display: grid; place-items: center; background: var(--panel); border-radius: 20px; padding: clamp(14px, 2vw, 28px); }
+.cs-main .cs-ba img { border-radius: 0; }
+.cs-main .closing { margin-top: 32px; }
 
 /* the result is the one section that stands out */
 .cs-main > section.cs-result { background: var(--panel); border-radius: 24px; padding: clamp(28px, 4vw, 52px); margin-bottom: var(--gap); }
@@ -89,7 +129,7 @@
   .cs-toc a { padding-block: 11px; } .cs-toc.more a { padding-block: 9px; }
 }
 @media (max-width: 760px) {
-  .cs-facts, .cs-main :is(.pz-prio, .pz-cards, .pz-cards.c4, .pz-flow, .pz-nums) { grid-template-columns: minmax(0, 1fr); }
+  .cs-facts, .cs-options, .cs-split, .cs-main :is(.pz-prio, .pz-cards, .pz-cards.c2, .pz-cards.c4, .pz-flow, .pz-nums) { grid-template-columns: minmax(0, 1fr); }
   .cs-facts > div { padding-block: 8px; }
   .cs .page-head { padding-block: 44px 28px; }
   .cs-main .pz-opts { gap: 28px 14px; } .cs-main .pz-type { padding: 24px; }

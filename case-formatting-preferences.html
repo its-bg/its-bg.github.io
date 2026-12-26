@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
 <script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="assets/site.css?v=42">
+<link rel="stylesheet" href="assets/case-layout.css?v=5">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -37,285 +38,115 @@
   </div>
 </nav>
 
-<main class="wrap" id="top">
+<main class="wrap cs" id="top">
   <header class="page-head">
     <a class="back rv" href="work.html">← All work</a>
     <div class="top mono rv"><span class="chip">Augnito.ai</span></div>
     <h1 data-split>Formatting preferences that cut tickets by 80%</h1>
     <p class="lede-lg rv">Improving the quality of dictated reports with newly designed formatting preferences in Augnito Spectra.</p>
+    <ul class="cs-tags rv" aria-label="Topics"><li>Healthtech</li><li>B2B SaaS</li><li>Windows and Chrome</li></ul>
   </header>
 
-  <dl class="case-meta rv">
+  <dl class="cs-facts rv">
     <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
     <div><dt>Company</dt><dd>Augnito.ai</dd></div>
     <div><dt>Team</dt><dd>1 designer, 1 product manager, 1 ML engineer, 1 UI developer</dd></div>
     <div><dt>Platforms</dt><dd>Windows app and Chrome plugin</dd></div>
   </dl>
 
-  <figure class="fig hero-fig rv"><img src="assets/cases/formatting/hd/cover.png" alt="Spectra's new Formatting settings with Preferences and Custom rules tabs" loading="eager"></figure>
+  <figure class="fig hero-fig rv"><img src="assets/cases/formatting/hd/cover.png" width="2144" height="916" alt="Spectra's new Formatting settings with Preferences and Custom rules tabs" loading="eager"></figure>
 
-  <section class="story rv">
-    <span class="label mono">// At a glance</span>
-    <div class="prose">
-      <p><strong>Problem:</strong> Doctors were spending extra time fixing the formatting of dictated reports, and the only fix was a manual, one-rule-at-a-time workaround. Hospitals started to question Augnito’s accuracy, and some doctors stopped using it.</p>
-      <p><strong>What I did:</strong> As the sole designer, I analysed support tickets, the existing solution, competitors and thousands of user-written rules, then designed built-in formatting preferences grouped into 7 categories, while keeping every existing custom rule working.</p>
-      <p><strong>Result:</strong> Formatting-related support tickets dropped by 80%.</p>
-      <div class="outcomes"><div><b>−80%</b><span>formatting-related support tickets</span></div><div><b>~60%</b><span>of users relied on hand-written rules before</span></div><div><b>7</b><span>built-in formatting categories</span></div></div>
+  <div class="cs-body">
+  <aside class="cs-side"></aside>
+  <div class="cs-main">
+  <section class="pz" id="summary" data-toc="TLDR">
+    <header class="pz-head rv"><span class="label mono">00 · TLDR</span><h2>The short version</h2></header>
+    <div class="pz-cards c3 big long rv"><div><span class="mono">Problem</span><p>Doctors were spending extra time fixing the formatting of dictated reports, and the only fix was a manual, one-rule-at-a-time workaround. Hospitals started to question Augnito’s accuracy, and some doctors stopped using it.</p></div><div><span class="mono">What I did</span><p>As the sole designer, I analysed support tickets, the existing solution, competitors and thousands of user-written rules, then designed built-in formatting preferences grouped into 7 categories, while keeping every existing custom rule working.</p></div><div><span class="mono">Result</span><p>Formatting-related support tickets dropped by 80%.</p></div></div>
+    <div class="outcomes rv"><div><b>−80%</b><span>formatting-related support tickets</span></div><div><b>~60%</b><span>of users relied on hand-written rules before</span></div><div><b>7</b><span>built-in formatting categories</span></div></div>
+  </section>
+
+  <section class="pz" id="problem" data-toc="The problem">
+    <header class="pz-head rv"><span class="label mono">01 · The problem</span><h2>Doctors kept fixing <span class="serif">the same formatting</span></h2><p>Augnito is an AI-driven speech-to-text startup that offers enterprise-grade clinical documentation solutions. Spectra is its product that lets clinicians dictate reports instead of typing them.</p></header>
+    <div class="pz-cards c2 rv"><div><b>For users</b><p>Doctors spent extra time editing reports to fix formatting, because some of the formatted output didn’t meet their requirements. The existing solution couldn’t be configured to their needs, and it was inefficient.</p></div><div><b>For the business</b><p>It affected multiple hospitals, including enterprise accounts and POCs, and some doctors stopped using Augnito because of formatting issues. Doctors and the IT teams of enterprise accounts began to question Augnito’s accuracy, which hurt its reputation.</p></div></div>
+    <h3 class="pz-sub rv">How it surfaced</h3>
+    <div class="pz-cards c2 plain rv"><div><b>Support tickets</b><p>CSMs raised multiple tickets about formatting issues in the output. Developers would either remove or fix the formatting rules, but only for the users who had raised an issue.</p></div><div><b>Field studies</b><p>During our field studies, a couple of doctors pointed out this issue, and we documented it as a research-backed item for future action.</p></div></div>
+    <div class="cs-goal rv"><span class="mono">Objective</span><p class="pz-take">Enable doctors to configure formatting preferences to reduce errors and manual edits, and improve reporting efficiency.</p></div>
+  </section>
+
+  <section class="pz" id="research" data-toc="Research">
+    <header class="pz-head rv"><span class="label mono">02 · Research</span><h2>Four ways <span class="serif">to find the cause</span></h2></header>
+    <div class="pz-feat"><div class="rv"><span class="n mono">2.1</span><h3>Support ticket analysis</h3><p>To understand the types of formatting issues, I analysed support tickets raised by CSMs and identified recurring patterns that pointed to underlying UX and configuration gaps.</p></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/tickets.png" width="2302" height="1512" alt="Support tickets about formatting issues, with names and IDs blurred" loading="lazy"><figcaption>A sample of formatting tickets. Doctor names, hospital names and account IDs are blurred.</figcaption></figure>
+    <div class="pz-cards c2 plain rv"><div><b>High frequency of formatting mismatches</b><p>Dates, dosage formats, special characters and capitalisation, repeated across hospitals and regions.</p></div><div><b>Doctor-specific preferences handled reactively</b><p>Custom fixes were applied per doctor or hospital, with no scalable way for users to configure preferences themselves.</p></div><div><b>Reduced trust in accuracy</b><p>Doctors and IT teams questioned accuracy, and a few users stopped using the product altogether.</p></div><div><b>Operational burden on support and engineering</b><p>Developers made repeated manual interventions, and fixes were applied only after tickets were raised.</p></div></div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">2.2</span><h3>Evaluating the existing formatting rules</h3><p>Doctors reached formatting rules through Tools → Formatting rules, where they could see a list of rules and add a new one.</p></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/old-flow.png" width="2394" height="1124" alt="Old flow: Spectra menu, Tools, Formatting rules list" loading="lazy"></figure>
+    <p class="cs-text rv">To add a rule, a doctor typed the current output (for example, “Greater than or equal to”) and the expected output (for example, “&gt;=”). After saving, the phrase appeared in the expected format the next time it was dictated.</p>
+    <figure class="fig cs-shot light rv"><img src="assets/cases/formatting/hd/old-add-rule.png" width="2092" height="1232" alt="Old Add rule dialog with Current and Expected fields" loading="lazy"></figure>
+    <p class="cs-text rv">The problem with this approach is that doctors hesitate to submit a rule every time they find an issue, because there could be many.</p>
+    <div class="pz-cards c4 rv"><div><b>Inefficient workflow</b></div><div><b>Very limited personalisation</b></div><div><b>High-friction experience</b></div><div><b>Poor user retention</b></div></div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">2.3</span><h3>Competitor feature analysis</h3><p>To understand how leading speech-to-text platforms handle formatting preferences, I studied Dragon Medical One (DMO) and 3M Fluency Direct.</p></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/competitors.png" width="2432" height="1196" alt="Map of Dragon Medical One and Fluency Direct formatting screens" loading="lazy"></figure>
+    <div class="pz-cards c2 bm rv"><div><h3>Dragon Medical One</h3><p><span class="mono ok">Does well</span>Offers well-established categories for formatting</p><p>A full range of options, covering nearly all use cases</p><p><span class="mono">Falls short</span>High cognitive load due to a complex UI and navigation</p><p>Overwhelming for first-time users</p></div><div><h3>3M Fluency Direct</h3><p><span class="mono ok">Does well</span>Focuses on common formatting needs</p><p>A straightforward approach that’s easy to use</p><p>Setting preferences is simple and quick, with little cognitive load</p><p><span class="mono">Falls short</span>No flexibility for advanced or edge cases</p></div></div>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">2.4</span><h3>Analysing existing user-defined rules</h3><p>Approximately 60% of users were using formatting rules. I analysed this data to find recurring patterns and manual rules that could become structured preferences.</p></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/rules-data.png" width="2660" height="1440" alt="Spreadsheet of user-created formatting rules" loading="lazy"><figcaption>A sample of rules doctors had written for themselves.</figcaption></figure>
+    <div class="pz-cards c3 plain rv"><div><b>Similar needs</b><p>Most rules were about numbers, operators and measurements.</p></div><div><b>Repeated work</b><p>Many users had created similar rules (for example “greater than → &gt;”, date formats and vertebrae notation), which showed a need the system wasn’t meeting.</p></div><div><b>Personal cases</b><p>Some rules were highly contextual or specific to one doctor.</p></div></div>
     </div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Context</span>
-    <div class="prose">
-      <h4>What is Augnito?</h4>
-      <p>An AI-driven speech-to-text startup that offers enterprise-grade clinical documentation solutions.</p>
-      <h4>What is Spectra?</h4>
-      <p>A product of Augnito that lets clinicians dictate reports instead of typing them, using speech-to-text technology.</p>
-      <h4>Let’s dive in</h4>
-      <p>We’ll look at how we solved both user and business problems by designing one of Spectra’s key features: version 2 of formatting preferences.</p>
+  <section class="pz" id="decisions" data-toc="Decisions">
+    <header class="pz-head rv"><span class="label mono">03 · Decisions</span><h2>Seven categories, <span class="serif">and nothing lost</span></h2><p>The rules doctors had written fell into seven groups. Building on them reduces manual effort while keeping flexibility.</p></header>
+    <ol class="cs-chips rv"><li>Numbers &amp; operators</li><li>Measurements</li><li>Degrees, percentages and temperature</li><li>Date, time and o’clock notation</li><li>Vertebrae</li><li>Words &amp; sentences</li><li>Spacing</li></ol>
+    <div class="pz-cards c3 big rv"><div><span class="mono">Keep</span><p>Every rule users had already created, so existing users see no break in continuity.</p></div><div><span class="mono">Keep</span><p>Custom rule creation for edge cases and advanced needs.</p></div><div><span class="mono">Turn</span><p>The recurring categories into built-in formatting preferences.</p></div></div>
+  </section>
+
+  <section class="pz" id="ideation" data-toc="Ideation">
+    <header class="pz-head rv"><span class="label mono">04 · Ideation</span><h2>Exploring how doctors <span class="serif">should set preferences</span></h2><p>I explored different directions for setting the predefined formatting preferences, then evaluated them with Product and Engineering against usability, scalability and feasibility.</p></header>
+    <div class="pz-cards c3 plain rv"><div><b>Nothing can break</b><p>Thousands of existing rules had to keep working.</p></div><div><b>Every skill level</b><p>Users ranged from first-time adopters to power users.</p></div><div><b>Rare but important</b><p>Formatting preferences don’t change often, but they have a big impact on daily use.</p></div></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/ideation.png" width="2470" height="1502" alt="Three directions: inline fix in the editor, save-changes prompt, and a Preferences settings page" loading="lazy"></figure>
+    <div class="cs-options rv"><div><span class="mono">Explored</span><b>Fix formatting inline in the report</b><p>Doctors pick the right format (for example “TID” or “1-0-1”) right where the text appears.</p><p class="why"><strong>Why I dropped it:</strong> it fixes one instance at a time inside the report and interrupts dictation, so it stays reactive, with the same friction as the old rule flow.</p></div><div><span class="mono">Explored</span><b>Prompt to save manual edits</b><p>After a doctor edits formatting, Spectra asks “Save these formatting changes?” and applies them to future reports.</p><p class="why"><strong>Why I dropped it:</strong> a pop-up while doctors are working adds interruptions, and it’s hard to tell exactly what will change in future reports, which risks saving rules nobody intended.</p></div><div class="chosen"><span class="mono">Chosen</span><b>A Preferences page in Settings</b><p>Common formatting needs grouped by category, each with clear options, next to the existing Custom rules.</p><p class="why"><strong>Why I chose it:</strong> doctors set it once, it covers most needs upfront, it follows a familiar settings pattern, and it could be built quickly.</p></div></div>
+    <h3 class="pz-sub rv">What guided the final solution</h3>
+    <ul class="rv cs-list"><li>Prioritised a solution that could be built quickly without compromising the user experience.</li><li>Kept the experience intentionally simple, because formatting preferences change rarely but have a long-term impact.</li><li>Used familiar design patterns to reduce cognitive load and learning effort.</li><li>Gave clear, contextual examples so users understand the outcome of each preference.</li></ul>
+  </section>
+
+  <section class="pz" id="iterations" data-toc="Iterations">
+    <header class="pz-head rv"><span class="label mono">05 · Iterations</span><h2>Refining layout, <span class="serif">grouping and options</span></h2><p>I iterated on layout, grouping and how options are shown. Iterations were reviewed with Product and Engineering and checked through internal QA before release. The design wasn’t tested with doctors before shipping.</p></header>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/iterations.png" width="2750" height="1020" alt="Iterations of the Formatting settings screen" loading="lazy"></figure>
+  </section>
+
+  <section class="pz" id="solution" data-toc="The solution">
+    <header class="pz-head rv"><span class="label mono">06 · The solution</span><h2>A preference-driven <span class="serif">formatting experience</span></h2></header>
+    <figure class="fig cs-shot light rv"><img src="assets/cases/formatting/hd/before-after.png" width="2452" height="1042" alt="Before: a flat list of formatting rules. After: Preferences grouped by category with dropdowns" loading="lazy"><figcaption>Before → After</figcaption></figure>
+    <ul class="rv cs-list"><li>Formatting is now split into <strong>Preferences</strong> and <strong>Custom rules</strong>.</li><li>Preferences puts the most frequently used formatting options upfront.</li><li>Preferences are grouped into clear, specific categories to reduce setup effort and improve discoverability.</li><li>All existing user-created rules are preserved under Custom rules.</li></ul>
+    <p class="pz-take rv">Custom rules always take precedence over the standard preferences, giving users full control when the two conflict.</p>
+    <div class="pz-feat"><div class="rv"><span class="n mono">6.1</span><h3>Deeper understanding through examples</h3><p>With examples, users can immediately see how a spoken phrase turns into formatted output. This reduces cognitive load and builds confidence.</p></div>
+    <figure class="fig cs-shot mid rv"><img src="assets/cases/formatting/hd/examples.png" width="1492" height="1226" alt="Examples panel comparing dictated and formatted text" loading="lazy"></figure>
+    <ul class="rv cs-list"><li>Examples show “Dictated / As spoken” side by side with the formatted output.</li><li>Every dropdown option comes with a concrete, real-world medical example, so users can choose with confidence.</li></ul>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">6.2</span><h3>Keeping the existing formatting mechanism</h3><p>All existing formatting rules were kept under the Custom rules tab, so nothing broke for anyone.</p></div>
+    <figure class="fig cs-shot mid rv"><img src="assets/cases/formatting/hd/custom-rules.png" width="1456" height="1188" alt="Custom rules tab with the in-product message" loading="lazy"></figure>
+    <ul class="rv cs-list"><li>A clear in-product message guides users to use Preferences for common formatting needs, and Custom rules only when a need isn’t covered.</li><li>Users can still add new custom rules for highly specific cases.</li></ul>
+    </div>
+    <div class="pz-feat"><div class="rv"><span class="n mono">6.3</span><h3>Extending the design to the Chrome plugin</h3><p>The same formatting preferences and custom rules are available in the Augnito Spectra Chrome plugin. Behaviour and precedence logic are identical across the desktop app and the browser.</p></div>
+    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/plugin.png" width="2384" height="726" alt="Formatting preferences and examples in the Spectra Chrome plugin" loading="lazy"></figure>
     </div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// The problems</span>
-    <div class="prose">
-      <h4>For users</h4>
-      <p>Doctors spent extra time editing reports to fix formatting, because some of the formatted output didn’t meet their requirements. The existing solution couldn’t be configured to their needs, and it was inefficient.</p>
-      <h4>For the business</h4>
-      <p>It affected multiple hospitals, including enterprise accounts and POCs, and some doctors stopped using Augnito because of formatting issues. Doctors and the IT teams of enterprise accounts began to question Augnito’s accuracy, which hurt its reputation.</p>
-    </div>
+  <section class="pz cs-result" id="results" data-toc="The result">
+    <header class="pz-head rv"><span class="label mono">07 · The result</span><h2>A robust, <span class="serif">scalable solution</span></h2></header>
+    <div class="cs-split rv"><div class="pz-nums"><div><b>−80%</b><span>formatting-related support tickets</span></div></div><ul class="cs-list"><li>Formatting-related ASR tickets dropped within the first month of release and kept declining over the following months as more users adopted formatting preferences.</li><li>Adoption grew steadily, with a large share of active users setting up their formatting within the first few months.</li><li>The release resolved multiple open formatting tickets and reduced repeat escalations caused by recurring issues.</li></ul></div>
+    <div class="pz-cards c2 plain rv"><div><b>For doctors</b><ul class="cs-list"><li>Reduced the pain of manual editing after dictation.</li><li>Helped doctors complete reports more efficiently.</li></ul></div><div><b>For the business</b><ul class="cs-list"><li>Reduced formatting-related escalations.</li><li>Restored trust among enterprise customers.</li><li>Helped prevent churn caused by perceived accuracy issues.</li><li>Reduced the operational burden on support and engineering.</li></ul></div></div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// How it surfaced</span>
-    <div class="prose">
-      <h4>Support tickets</h4>
-      <p>CSMs raised multiple tickets about formatting issues in the output. Developers would either remove or fix the formatting rules, but only for the users who had raised an issue.</p>
-      <h4>Field studies</h4>
-      <p>During our field studies, a couple of doctors pointed out this issue, and we documented it as a research-backed item for future action.</p>
-    </div>
+  <section class="pz" id="reflection" data-toc="What I learned">
+    <header class="pz-head rv"><span class="label mono">08 · What I learned</span><h2>Looking <span class="serif">back</span></h2></header>
+    <div class="pz-cards c2 big long rv"><div><span class="mono">What I learned</span><p><strong>Support tickets are research.</strong> The richest evidence was already sitting in the help desk and in the rules doctors had written themselves.</p><p><strong>Don’t break what people rely on.</strong> Keeping every existing rule and giving custom rules priority made the change safe for power users.</p><p><strong>Simple wins for settings people rarely touch.</strong> A familiar pattern with good examples beat a feature-rich but complex setup.</p></div><div><span class="mono">What I’d do next</span><p>Test with a handful of doctors before release, since this shipped after internal QA only.</p><p>Define adoption and ticket metrics before launch, to measure impact more precisely.</p><p>Suggest preferences automatically from a doctor’s repeated manual edits.</p><p>Let hospital admins set default preferences for all their doctors.</p></div></div>
   </section>
 
-  <section class="story rv">
-    <span class="label mono">// Objective</span>
-    <div class="prose"><h3>Enable doctors to configure formatting preferences to reduce errors and manual edits, and improve reporting efficiency.</h3></div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section class="story rv">
-    <span class="label mono">// Research 01</span>
-    <div class="prose">
-      <h3>Support ticket analysis</h3>
-      <p>To understand the types of formatting issues, I analysed support tickets raised by CSMs and identified recurring patterns that pointed to underlying UX and configuration gaps.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/tickets.png" alt="Support tickets about formatting issues, with names and IDs blurred" loading="lazy"><figcaption>A sample of formatting tickets. Doctor names, hospital names and account IDs are blurred.</figcaption></figure>
-    <div class="prose">
-      <h4>Key patterns from the ticket analysis</h4>
-      <ul>
-        <li><strong>High frequency of formatting mismatches:</strong> dates, dosage formats, special characters and capitalisation, repeated across hospitals and regions.</li>
-        <li><strong>Doctor-specific preferences handled reactively:</strong> custom fixes were applied per doctor or hospital, with no scalable way for users to configure preferences themselves.</li>
-        <li><strong>Reduced trust in accuracy:</strong> doctors and IT teams questioned accuracy, and a few users stopped using the product altogether.</li>
-        <li><strong>Operational burden on support and engineering:</strong> developers made repeated manual interventions, and fixes were applied only after tickets were raised.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Research 02</span>
-    <div class="prose">
-      <h3>Evaluating the existing formatting rules</h3>
-      <p>Doctors reached formatting rules through Tools → Formatting rules, where they could see a list of rules and add a new one.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/old-flow.png" alt="Old flow: Spectra menu, Tools, Formatting rules list" loading="lazy"></figure>
-    <figure class="fig"><img src="assets/cases/formatting/hd/old-add-rule.png" alt="Old Add rule dialog with Current and Expected fields" loading="lazy"></figure>
-    <div class="prose">
-      <p>To add a rule, a doctor typed the current output (for example, “Greater than or equal to”) and the expected output (for example, “&gt;=”). After saving, the phrase appeared in the expected format the next time it was dictated.</p>
-      <p>The problem with this approach is that doctors hesitate to submit a rule every time they find an issue, because there could be many.</p>
-      <h4>Key issues with the existing solution</h4>
-      <ul><li>Inefficient workflow</li><li>Very limited personalisation</li><li>High-friction experience</li><li>Poor user retention</li></ul>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Research 03</span>
-    <div class="prose">
-      <h3>Competitor feature analysis</h3>
-      <p>To understand how leading speech-to-text platforms handle formatting preferences, I studied Dragon Medical One (DMO) and 3M Fluency Direct.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/competitors.png" alt="Map of Dragon Medical One and Fluency Direct formatting screens" loading="lazy"></figure>
-    <div class="prose">
-      <div class="duo">
-        <div><h4>Dragon Medical One</h4><ul><li>Offers well-established categories for formatting</li><li>A full range of options, covering nearly all use cases</li><li>High cognitive load due to a complex UI and navigation</li><li>Overwhelming for first-time users</li></ul></div>
-        <div><h4>3M Fluency Direct</h4><ul><li>Focuses on common formatting needs</li><li>A straightforward approach that’s easy to use</li><li>Setting preferences is simple and quick, with little cognitive load</li><li>No flexibility for advanced or edge cases</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Research 04</span>
-    <div class="prose">
-      <h3>Analysing existing user-defined rules</h3>
-      <p>Approximately <strong>60% of users</strong> were using formatting rules. I analysed this data to find recurring patterns and manual rules that could become structured preferences.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/rules-data.png" alt="Spreadsheet of user-created formatting rules" loading="lazy"><figcaption>A sample of rules doctors had written for themselves.</figcaption></figure>
-    <div class="prose">
-      <h4>Key patterns observed</h4>
-      <ul>
-        <li>Most rules were about numbers, operators and measurements.</li>
-        <li>Many users had created similar rules (for example “greater than → &gt;”, date formats and vertebrae notation), which showed a need the system wasn’t meeting.</li>
-        <li>Some rules were highly contextual or specific to one doctor.</li>
-      </ul>
-      <h4>Formatting categories derived from the analysis</h4>
-      <ol class="nums"><li>Numbers &amp; operators</li><li>Measurements</li><li>Degrees, percentages and temperature</li><li>Date, time and o’clock notation</li><li>Vertebrae</li><li>Words &amp; sentences</li><li>Spacing</li></ol>
-      <h4>Design decisions informed by the analysis</h4>
-      <ul>
-        <li><strong>Keep</strong> every rule users had already created, so existing users see no break in continuity.</li>
-        <li><strong>Keep</strong> custom rule creation for edge cases and advanced needs.</li>
-        <li><strong>Turn</strong> the recurring categories into built-in formatting preferences.</li>
-      </ul>
-      <p>This approach allows us to reduce manual effort while keeping flexibility.</p>
-    </div>
-  </section>
-
-  <!-- IDEATION -->
-  <section class="story rv">
-    <span class="label mono">// Ideation</span>
-    <div class="prose">
-      <h3>Exploring how doctors should set preferences</h3>
-      <h4>Design constraints</h4>
-      <ul>
-        <li>Thousands of existing rules had to keep working.</li>
-        <li>Users ranged from first-time adopters to power users.</li>
-        <li>Formatting preferences don’t change often, but they have a big impact on daily use.</li>
-      </ul>
-      <p>I explored different directions for setting the predefined formatting preferences.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/ideation.png" alt="Three directions: inline fix in the editor, save-changes prompt, and a Preferences settings page" loading="lazy"></figure>
-    <div class="prose">
-      <div class="options">
-        <div><span class="tag">Explored</span><h4>Fix formatting inline in the report</h4><p>Doctors pick the right format (for example “TID” or “1-0-1”) right where the text appears.</p><p class="why"><strong>Why I dropped it:</strong> it fixes one instance at a time inside the report and interrupts dictation, so it stays reactive, with the same friction as the old rule flow.</p></div>
-        <div><span class="tag">Explored</span><h4>Prompt to save manual edits</h4><p>After a doctor edits formatting, Spectra asks “Save these formatting changes?” and applies them to future reports.</p><p class="why"><strong>Why I dropped it:</strong> a pop-up while doctors are working adds interruptions, and it’s hard to tell exactly what will change in future reports, which risks saving rules nobody intended.</p></div>
-        <div class="chosen"><span class="tag">Chosen</span><h4>A Preferences page in Settings</h4><p>Common formatting needs grouped by category, each with clear options, next to the existing Custom rules.</p><p class="why"><strong>Why I chose it:</strong> doctors set it once, it covers most needs upfront, it follows a familiar settings pattern, and it could be built quickly.</p></div>
-      </div>
-      <h4>Design considerations for the final solution</h4>
-      <p>I evaluated the options with Product and Engineering against usability, scalability and feasibility.</p>
-      <ul>
-        <li>Prioritised a solution that could be built quickly without compromising the user experience.</li>
-        <li>Kept the experience intentionally simple, because formatting preferences change rarely but have a long-term impact.</li>
-        <li>Used familiar design patterns to reduce cognitive load and learning effort.</li>
-        <li>Gave clear, contextual examples so users understand the outcome of each preference.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- VISUAL DESIGN -->
-  <section class="story rv">
-    <span class="label mono">// Visual design</span>
-    <div class="prose">
-      <h3>The iteration phase</h3>
-      <p>I iterated on layout, grouping and how options are shown. Iterations were reviewed with Product and Engineering and checked through internal QA before release. The design wasn’t tested with doctors before shipping.</p>
-    </div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/iterations.png" alt="Iterations of the Formatting settings screen" loading="lazy"></figure>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Solution</span>
-    <div class="prose"><h3>A preference-driven formatting experience</h3></div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/before-after.png" alt="Before: a flat list of formatting rules. After: Preferences grouped by category with dropdowns" loading="lazy"><figcaption>Before → After</figcaption></figure>
-    <div class="prose">
-      <ul>
-        <li>Formatting is now split into <strong>Preferences</strong> and <strong>Custom rules</strong>.</li>
-        <li>Preferences puts the most frequently used formatting options upfront.</li>
-        <li>Preferences are grouped into clear, specific categories to reduce setup effort and improve discoverability.</li>
-        <li>All existing user-created rules are preserved under Custom rules.</li>
-      </ul>
-      <p class="note">Custom rules always take precedence over the standard preferences, giving users full control when the two conflict.</p>
-    </div>
-  </section>
-
-  <section class="story cont rv">
-    <div class="prose">
-      <h3>Deeper understanding through examples</h3>
-      <p>With examples, users can immediately see how a spoken phrase turns into formatted output. This reduces cognitive load and builds confidence.</p>
-    </div>
-    <figure class="fig"><img src="assets/cases/formatting/hd/examples.png" alt="Examples panel comparing dictated and formatted text" loading="lazy"></figure>
-    <div class="prose">
-      <ul>
-        <li>Examples show “Dictated / As spoken” side by side with the formatted output.</li>
-        <li>Every dropdown option comes with a concrete, real-world medical example, so users can choose with confidence.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story cont rv">
-    <div class="prose"><h3>Keeping the existing formatting mechanism</h3></div>
-    <figure class="fig"><img src="assets/cases/formatting/hd/custom-rules.png" alt="Custom rules tab with the in-product message" loading="lazy"></figure>
-    <div class="prose">
-      <ul>
-        <li>All existing formatting rules were kept under the Custom rules tab, so nothing broke for anyone.</li>
-        <li>A clear in-product message guides users to use Preferences for common formatting needs, and Custom rules only when a need isn’t covered.</li>
-        <li>Users can still add new custom rules for highly specific cases.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story cont rv">
-    <div class="prose"><h3>Extending the design to the Chrome plugin</h3></div>
-    <figure class="fig span"><img src="assets/cases/formatting/hd/plugin.png" alt="Formatting preferences and examples in the Spectra Chrome plugin" loading="lazy"></figure>
-    <div class="prose">
-      <ul>
-        <li>The same formatting preferences and custom rules are available in the Augnito Spectra Chrome plugin.</li>
-        <li>Behaviour and precedence logic are identical across the desktop app and the browser.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- OUTCOME -->
-  <section class="story rv">
-    <span class="label mono">// Impact</span>
-    <div class="prose">
-      <h3>A robust, scalable solution</h3>
-      <ul>
-        <li>Reduced the pain of manual editing after dictation.</li>
-        <li>Helped doctors complete reports more efficiently.</li>
-        <li>Reduced formatting-related escalations for the business.</li>
-        <li>Restored trust among enterprise customers.</li>
-        <li>Helped prevent churn caused by perceived accuracy issues.</li>
-        <li>Reduced the operational burden on support and engineering.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Results</span>
-    <div class="prose">
-      <div class="outcomes"><div><b>−80%</b><span>formatting-related support tickets</span></div></div>
-      <ul>
-        <li>Formatting-related ASR tickets dropped within the first month of release and kept declining over the following months as more users adopted formatting preferences.</li>
-        <li>Adoption grew steadily, with a large share of active users setting up their formatting within the first few months.</li>
-        <li>The release resolved multiple open formatting tickets and reduced repeat escalations caused by recurring issues.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="story rv">
-    <span class="label mono">// Reflection</span>
-    <div class="prose">
-      <h4>What I learned</h4>
-      <ul>
-        <li><strong>Support tickets are research.</strong> The richest evidence was already sitting in the help desk and in the rules doctors had written themselves.</li>
-        <li><strong>Don’t break what people rely on.</strong> Keeping every existing rule and giving custom rules priority made the change safe for power users.</li>
-        <li><strong>Simple wins for settings people rarely touch.</strong> A familiar pattern with good examples beat a feature-rich but complex setup.</li>
-      </ul>
-      <h4>What I’d do next</h4>
-      <ul>
-        <li>Test with a handful of doctors before release, since this shipped after internal QA only.</li>
-        <li>Define adoption and ticket metrics before launch, to measure impact more precisely.</li>
-        <li>Suggest preferences automatically from a doctor’s repeated manual edits.</li>
-        <li>Let hospital admins set default preferences for all their doctors.</li>
-      </ul>
-    </div>
-  </section>
+  </div>
+  </div>
 
   <a class="next-case rv" href="case-mic-inactivity.html">
     <span class="label mono">// Next case study</span>
@@ -340,6 +171,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/case-layout.js?v=3"></script>
 <script src="assets/site.js?v=31"></script>
 </body>
 </html>
