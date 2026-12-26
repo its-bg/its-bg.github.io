@@ -1,4 +1,4 @@
-// Shared case study layout: builds the contents list from each section's data-toc and tracks reading progress.
+// Shared case study layout: builds the contents list from each section's data-toc and highlights the one being read.
 (() => {
   // one list for every case study: add or reorder them here
   const cases = [
@@ -63,8 +63,6 @@
     const line = innerHeight * .35, tops = secs.map(s => s.getBoundingClientRect());
     let k = 0;
     tops.forEach((r, i) => { if (r.top <= line) k = i; });
-    const end = k + 1 < secs.length ? tops[k + 1].top : tops[k].bottom;
-    links[k].style.setProperty('--p', Math.min(1, Math.max(.04, (line - tops[k].top) / (end - tops[k].top))).toFixed(3));
     if (k === now) return;
     now = k;
     links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
