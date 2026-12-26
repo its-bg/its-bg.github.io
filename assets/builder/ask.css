@@ -4,15 +4,19 @@
    --q and --qt colour the questions, so every section starts with one clear signal. */
 [data-colour=navy]{--bg:#071a2b;--up:#12304a;--ink:#f3f7fa;--grey:#a9bac9;--line:#234561;--q:#9bd0ff;--qt:#071a2b;--bar:#fff;--bart:#071a2b;--soon:transparent;color-scheme:dark}
 [data-colour=white]{--bg:#fff;--up:#f0f2f5;--ink:#0e1826;--grey:#586272;--line:#dfe3e8;--q:#1f4fff;--qt:#fff;--bar:#0e1826;--bart:#fff;--soon:#f0f2f5;color-scheme:light}
-[data-colour=sections]{--bg:#fff;--up:#fff;--ink:#10182a;--grey:#4a5463;--line:rgba(16,24,42,.18);--q:#10182a;--qt:#fff;--bar:#10182a;--bart:#fff;--soon:rgba(255,255,255,.65);color-scheme:light}
-[data-colour=sections] #building{--bg:#ffefb3;--q:#f7bd0a;--qt:#10182a}
-[data-colour=sections] #work{--bg:#e2ecff;--q:#1f4fff}
-[data-colour=sections] #skills{--bg:#d8f2e2;--q:#0b7547}
-[data-colour=sections] #hi,[data-colour=sections] footer{--bg:#ffded3;--q:#cc3a1c}
-[data-colour=sections] .bar a:nth-of-type(1){--q:#f7bd0a;--qt:#10182a}
-[data-colour=sections] .bar a:nth-of-type(2){--q:#1f4fff}
-[data-colour=sections] .bar a:nth-of-type(3){--q:#0b7547}
-[data-colour=sections] .bar a:nth-of-type(4){--q:#cc3a1c}
+[data-colour=sections],[data-colour=duo]{--bg:#fff;--up:#fff;--ink:#0b1a3a;--grey:#475370;--line:rgba(11,26,58,.16);--q:#1f4fff;--qt:#fff;--bar:#fff;--bart:#0b1a3a;--soon:rgba(255,255,255,.6);color-scheme:light}
+/* sections: one blue, a shade deeper with every question */
+[data-colour=sections] #building,[data-colour=sections][data-last=building]{--bg:#edf3ff}
+[data-colour=sections] #work,[data-colour=sections][data-last=work]{--bg:#dbe7ff}
+[data-colour=sections] #skills,[data-colour=sections][data-last=skills]{--bg:#c3d7ff}
+[data-colour=sections] :is(#hi,footer),[data-colour=sections][data-last=hi]{--bg:#0d2466}
+[data-colour=sections] :is(#hi,footer){--ink:#fff;--grey:#bccdf5;--up:#1b3580;--line:#2c4896;--q:#a9c5ff;--qt:#0b1a3a}
+/* duo: blue and yellow only */
+[data-colour=duo] :is(#building,#skills),[data-colour=duo]:is([data-last=building],[data-last=skills]){--bg:#fff4cc}
+[data-colour=duo] #work,[data-colour=duo][data-last=work]{--bg:#e6eeff}
+[data-colour=duo] :is(#hi,footer),[data-colour=duo][data-last=hi]{--bg:#1f4fff}
+[data-colour=duo] :is(#hi,footer){--ink:#fff;--grey:#e3eaff;--up:#1740d6;--line:#5a7dff;--q:#ffd651;--qt:#0b1a3a}
+:is([data-colour=sections],[data-colour=duo]) :is(nav,#who){--bg:#fff;background:#fff}
 *{box-sizing:border-box;min-width:0}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;font:inherit}
 ul{list-style:none}
@@ -25,13 +29,13 @@ nav{display:flex;justify-content:space-between;padding:20px 40px;font-size:16px}
 nav div{display:flex;gap:28px;color:var(--grey)}
 nav a{padding:10px 0}
 nav div a:hover{color:var(--ink)}
-section{padding:64px max(24px,(100% - 920px)/2) 72px;background:var(--bg)}
+section{padding:64px max(24px,(100% - 920px)/2) 72px;background:var(--bg);color:var(--ink)}
 #who{padding-top:40px}
 h2{width:fit-content;max-width:560px;margin-left:auto;padding:14px 24px;border-radius:28px 28px 6px 28px;background:var(--q);color:var(--qt);font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-.012em}
 .a{margin-top:44px}
 .a>img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--me,#fff);margin-bottom:28px}
-[data-colour=white],[data-colour=sections]{--me:#dfe8f7}
-:is([data-colour=white],[data-colour=sections]) :is(.prezent,.formatting) img{border-radius:8px;box-shadow:0 0 0 1px rgba(16,24,42,.1),0 8px 24px rgba(16,24,42,.07)}
+[data-colour]:not([data-colour=navy]){--me:#dbe7ff}
+[data-colour]:not([data-colour=navy]) :is(.prezent,.formatting) img{border-radius:8px;box-shadow:0 0 0 1px rgba(16,24,42,.1),0 8px 24px rgba(16,24,42,.07)}
 h1,.big{font-size:42px;line-height:1.16;font-weight:500;letter-spacing:-.034em;max-width:800px;text-wrap:pretty}
 .lead{margin-top:18px;font-size:21px;line-height:1.48;color:var(--grey);max-width:680px}
 .meta{display:flex;margin-top:20px;color:var(--grey)}
@@ -93,12 +97,6 @@ h3{font-weight:600}
 .next:hover{color:var(--ink)}
 .next span{animation:nod 1.4s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
-[data-colour=sections] nav,[data-colour=sections] #who{background:#fff}
-[data-colour=sections][data-last=building]{--bg:#ffefb3}
-[data-colour=sections][data-last=work]{--bg:#e2ecff}
-[data-colour=sections][data-last=skills]{--bg:#d8f2e2}
-[data-colour=sections][data-last=hi]{--bg:#ffded3}
-[data-colour=sections] #who{--bg:#fff}
 footer{margin-top:-92px;padding:124px 40px 32px;background:var(--bg);color:var(--grey);font-size:15px;text-align:center}
 @media (max-width:900px){.works,.soon{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.tools{grid-template-columns:repeat(3,1fr);gap:24px}.wave{display:none}.bar{overflow-x:auto;padding-left:10px}h1,.big{font-size:32px}nav{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
