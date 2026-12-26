@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="assets/builder/ask.css">
 </head>
-<body>
+<body data-colour="navy">
 <nav aria-label="Main"><a href="home-builder-ask.html">Naveen BG</a><div><a href="work.html">Work</a><a href="ai-workflow.html">AI workflow</a><a href="about.html">About</a><a href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view">Resume</a></div></nav>
 <main>
   <section id="who"><h2>Who are you?</h2><div class="a"><img src="assets/builder/portrait.webp" alt="Portrait of Naveen"><h1>I’m Naveen, a designer turned product builder who codes and ships products.</h1><p class="lead">Experience building AI-first, data&#8288;-&#8288;driven enterprise products across Gen AI B2B SaaS, health tech and AI&#8288;-&#8288;powered tools.</p><ul class="meta"><li>Product designer</li><li>7+ years</li><li>Consumer products</li></ul></div></section>
@@ -39,5 +39,18 @@
 </main>
 <div class="bar" role="navigation" aria-label="Jump to a question"><span class="wave" aria-hidden="true"><i style="--h:6px;--d:-0.21s"></i><i style="--h:13px;--d:-0.31s"></i><i style="--h:16px;--d:-0.80s"></i><i style="--h:25px;--d:-1.60s"></i><i style="--h:20px;--d:-0.44s"></i><i style="--h:12px;--d:-0.55s"></i><i style="--h:7px;--d:-0.21s"></i><i style="--h:14px;--d:-1.85s"></i><i style="--h:23px;--d:-1.61s"></i><i style="--h:23px;--d:-0.39s"></i><i style="--h:15px;--d:-1.25s"></i><i style="--h:10px;--d:-1.71s"></i><i style="--h:11px;--d:-0.17s"></i><i style="--h:18px;--d:-1.34s"></i><i style="--h:21px;--d:-0.36s"></i><i style="--h:20px;--d:-0.18s"></i><i style="--h:17px;--d:-1.73s"></i><i style="--h:7px;--d:-0.60s"></i><i style="--h:14px;--d:-1.14s"></i><i style="--h:22px;--d:-1.70s"></i><i style="--h:21px;--d:-0.83s"></i><i style="--h:19px;--d:-0.86s"></i><i style="--h:11px;--d:-0.61s"></i><i style="--h:7px;--d:-0.09s"></i><i style="--h:12px;--d:-1.25s"></i><i style="--h:18px;--d:-1.07s"></i></span><a href="#building">Building right now</a><a href="#work">Selected works</a><a href="#skills">Skills and tools</a><a href="#hi">Say hi</a></div>
 <footer>© 2026 Naveen Kumar BG</footer>
+<script>
+{
+  // Highlight the section being read in the bottom bar.
+  const links = [...document.querySelectorAll('.bar a')], parts = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const n = end ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top < innerHeight * .5);
+    links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}
+</script>
 </body>
 </html>
