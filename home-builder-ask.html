@@ -10,8 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="assets/builder/ask.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("chat")</script>
 </head>
-<body data-colour="navy">
+<body data-colour="navy" data-last="who">
 <nav aria-label="Main"><a href="home-builder-ask.html">Naveen BG</a><div><a href="work.html">Work</a><a href="ai-workflow.html">AI workflow</a><a href="about.html">About</a><a href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view">Resume</a></div></nav>
 <main>
   <section id="who"><h2>Who are you?</h2><div class="a"><img src="assets/builder/portrait.webp" alt="Portrait of Naveen"><h1>I’m Naveen, a designer turned product builder who codes and ships products.</h1><p class="lead">Experience building AI-first, data&#8288;-&#8288;driven enterprise products across Gen AI B2B SaaS, health tech and AI&#8288;-&#8288;powered tools.</p><ul class="meta"><li>Product designer</li><li>7+ years</li><li>Consumer products</li></ul></div></section>
@@ -36,18 +37,90 @@
     </ul>
     <div class="cols"><div><h3>Build with AI</h3><ul><li>AI product design</li><li>Conversational AI</li><li>Prototyping in code</li><li>No-code</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul></div><div><h3>Design</h3><ul><li>UX design</li><li>Product design</li><li>UI design</li><li>Design systems</li><li>Interaction design</li><li>User flows</li><li>Wireframing</li><li>Design sprints</li></ul></div><div><h3>Research</h3><ul><li>UX research</li><li>Usability testing</li><li>Data analysis</li><li>Heuristic evaluation</li><li>Competitive analysis</li><li>User personas</li><li>Journey mapping</li></ul></div><div><h3>Worked with</h3><ul><li>Ministry of Health &amp; Family Welfare</li><li>WHO</li><li>Bill &amp; Melinda Gates Foundation</li><li>WeWork</li></ul></div></div></div></section>
   <section id="hi"><h2>We’re hiring a product builder. Can we talk?</h2><div class="a"><p class="big">Yes, say hi. Happy to talk about the role, the team and what you’re building.</p><p class="reach"><a href="mailto:naveenbg94@gmail.com">naveenbg94@gmail.com</a><a href="https://www.linkedin.com/in/naveen-bg">LinkedIn</a><a href="https://drive.google.com/file/d/1o3sIauGzhfRWdXACIZFc0DdTHYif41hA/view">Resume</a></p></div></section>
+<button type="button" class="next">Scroll for the next question<span aria-hidden="true">↓</span></button>
 </main>
 <div class="bar" role="navigation" aria-label="Jump to a question"><span class="wave" aria-hidden="true"><i style="--h:6px;--d:-0.21s"></i><i style="--h:13px;--d:-0.31s"></i><i style="--h:16px;--d:-0.80s"></i><i style="--h:25px;--d:-1.60s"></i><i style="--h:20px;--d:-0.44s"></i><i style="--h:12px;--d:-0.55s"></i><i style="--h:7px;--d:-0.21s"></i><i style="--h:14px;--d:-1.85s"></i><i style="--h:23px;--d:-1.61s"></i><i style="--h:23px;--d:-0.39s"></i><i style="--h:15px;--d:-1.25s"></i><i style="--h:10px;--d:-1.71s"></i><i style="--h:11px;--d:-0.17s"></i><i style="--h:18px;--d:-1.34s"></i><i style="--h:21px;--d:-0.36s"></i><i style="--h:20px;--d:-0.18s"></i><i style="--h:17px;--d:-1.73s"></i><i style="--h:7px;--d:-0.60s"></i><i style="--h:14px;--d:-1.14s"></i><i style="--h:22px;--d:-1.70s"></i><i style="--h:21px;--d:-0.83s"></i><i style="--h:19px;--d:-0.86s"></i><i style="--h:11px;--d:-0.61s"></i><i style="--h:7px;--d:-0.09s"></i><i style="--h:12px;--d:-1.25s"></i><i style="--h:18px;--d:-1.07s"></i></span><a href="#building">Building right now</a><a href="#work">Selected works</a><a href="#skills">Skills and tools</a><a href="#hi">Say hi</a></div>
 <footer>© 2026 Naveen Kumar BG</footer>
 <script>
 {
-  // Highlight the section being read in the bottom bar.
-  const links = [...document.querySelectorAll('.bar a')], parts = links.map((a) => document.querySelector(a.getAttribute('href')));
+  // The page plays like a chat: each scroll at the end brings the next question, then its answer.
+  // Without JavaScript, or with reduced motion on, everything is simply visible.
+  const root = document.documentElement, main = document.querySelector('main'), next = document.querySelector('.next');
+  const parts = [...main.querySelectorAll('section')], links = [...document.querySelectorAll('.bar a')];
+  const chat = root.classList.contains('chat');
+  let shown = parts.length, readyAt = 0, lastWheel = 0, pull = 0, timers = [];
+
   const mark = () => {
-    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    const n = end ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top < innerHeight * .5);
-    links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const atEnd = shown === parts.length && innerHeight + scrollY >= root.scrollHeight - 4;
+    const seen = parts.slice(0, shown);
+    const now = atEnd ? seen.at(-1) : seen.findLast((p) => p.getBoundingClientRect().top < innerHeight * .55);
+    links.forEach((a) => a.getAttribute('href') === '#' + now?.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const settle = () => {
+    root.classList.toggle('done', shown === parts.length);
+    document.body.dataset.last = parts[shown - 1].id;
+  };
+
+  // Show question number n. With play, the question pops in, dots type, and the answer follows.
+  const reveal = (n, play) => {
+    const part = parts[n];
+    shown = n + 1;
+    part.classList.remove('off');
+    settle();
+    if (!play) { part.classList.add('asked', 'told'); return; }
+    root.classList.add('busy');
+    readyAt = performance.now() + 1350;
+    if (n) part.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    later(() => part.classList.add('asked'), n ? 120 : 350);
+    later(() => part.classList.add('typing'), n ? 520 : 900);
+    later(() => { part.classList.remove('typing'); part.classList.add('told'); }, n ? 1120 : 1700);
+    later(() => { root.classList.remove('busy'); mark(); }, n ? 1500 : 2300);
+  };
+  const advance = () => {
+    if (shown < parts.length && performance.now() > readyAt) { pull = 0; reveal(shown, true); }
+  };
+  const start = (upTo = 0) => {
+    timers.forEach(clearTimeout); timers = [];
+    parts.forEach((p) => { p.classList.remove('asked', 'typing', 'told'); p.classList.add('off'); });
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (upTo) for (let n = 0; n <= upTo; n++) reveal(n, false); else reveal(0, true);
+    mark();
+  };
+  const jump = (id) => {
+    const n = parts.findIndex((p) => p.id === id);
+    if (n < shown) return parts[n].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    timers.forEach(clearTimeout); timers = [];
+    parts.slice(0, shown).forEach((p) => { p.classList.remove('typing'); p.classList.add('asked', 'told'); });
+    while (shown < n) reveal(shown, false);
+    reveal(n, true);
+  };
+
+  if (chat) {
+    const bottom = () => innerHeight + scrollY >= root.scrollHeight - 6;
+    addEventListener('wheel', (e) => {
+      const t = performance.now(), fresh = t - lastWheel > 140;
+      lastWheel = t;
+      if (e.deltaY <= 0 || !bottom() || t < readyAt) { pull = 0; return; }
+      if (fresh || t > readyAt + 700) pull += Math.max(e.deltaY * (e.deltaMode ? 32 : 1), fresh ? 24 : 0); else if (pull) pull += e.deltaY;
+      if (pull > 50) advance();
+    }, { passive: true });
+    addEventListener('keydown', (e) => {
+      const free = !e.target.closest('a, button, input') || e.key !== ' ';
+      if (free && ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && bottom()) advance();
+    });
+    let y = 0;
+    addEventListener('touchstart', (e) => { y = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', (e) => { if (y - e.touches[0].clientY > 40 && bottom()) advance(); }, { passive: true });
+    next.addEventListener('click', advance);
+    links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jump(a.hash.slice(1)); }));
+    document.querySelector('nav a').addEventListener('click', (e) => { e.preventDefault(); start(); });
+    // Coming back from a case study keeps the conversation where it was.
+    let kept = 0;
+    try { kept = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ? +sessionStorage.getItem('asked') : 0; } catch {}
+    addEventListener('pagehide', () => { try { sessionStorage.setItem('asked', shown - 1); } catch {} });
+    start(kept);
+  }
   addEventListener('scroll', mark, { passive: true });
   mark();
 }
