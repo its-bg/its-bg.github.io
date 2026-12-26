@@ -39,7 +39,7 @@
 
   const open = v => { side.classList.toggle('open', v); bar.setAttribute('aria-expanded', v); };
   bar.addEventListener('click', () => open(!side.classList.contains('open')));
-  // land each section just below the sticky bars, whatever their height
+  // land each section's heading just below the sticky bars, whatever their height
   stick.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a) return;
@@ -48,7 +48,7 @@
     if (href[0] !== '#' || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); e.stopPropagation();
     const t = document.querySelector(href), bars = nav.offsetHeight + (bar.offsetHeight || 0);
-    const y = href === '#top' ? 0 : t.getBoundingClientRect().top + scrollY - bars - 32;
+    const y = href === '#top' ? 0 : t.firstElementChild.getBoundingClientRect().top + scrollY - bars - 40;
     history.replaceState(null, '', href === '#top' ? location.pathname : href);
     if (window.siteLenis) window.siteLenis.scrollTo(y, { duration: 1.2 });
     else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
