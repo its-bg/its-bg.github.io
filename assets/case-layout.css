@@ -50,7 +50,7 @@
 .cs-main .pz-take { font-size: clamp(22px, 2.1vw, 28px); text-wrap: balance; }
 .cs-main .pz-time b { font-size: 17px; } .cs-main .pz-time p { font-size: 14.5px; }
 .cs-main .pz-flow { grid-template-columns: minmax(0, 1fr) 152px minmax(0, 1fr); }
-.cs-main .pz-flow > div:not(.gate) { padding: 24px; } .cs-main .pz-flow li { column-gap: 12px; } .cs-main .pz-flow li span { font-size: 14px; }
+.cs-main .pz-flow > div:not(.gate) { padding: 24px; } .cs-main .pz-flow li { column-gap: 6px; } .cs-main .pz-flow li span { font-size: 14px; }
 .cs-main .gate { padding-inline: 4px; }
 .cs-main .pz-sys { grid-template-columns: 1fr; }
 .cs-main .pz-sw { border-radius: 20px; min-height: 200px; }
