@@ -14,11 +14,11 @@
 .cs .hero-fig { margin-top: 12px; }
 
 /* two columns */
-.cs-body { display: grid; grid-template-columns: 236px minmax(0, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
-.cs-side { position: relative; }
+.cs-body { display: grid; grid-template-columns: 252px minmax(0, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
+.cs-side { position: relative; padding-right: 28px; border-right: 1px solid var(--line); }
 .cs-stick { position: sticky; top: var(--nav-h, 65px); max-height: calc(100svh - var(--nav-h, 65px)); overflow-y: auto; scrollbar-width: none; margin-left: -12px; padding-block: 32px 24px; }
 .cs-stick::-webkit-scrollbar { display: none; }
-.cs-main { padding-left: clamp(36px, 5vw, 72px); min-width: 0; }
+.cs-main { padding-left: clamp(32px, 4vw, 56px); min-width: 0; }
 
 /* contents list: no rules, the current section gets a soft highlight */
 .cs-toc .hd { display: block; padding: 0 12px 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
@@ -78,7 +78,7 @@
 @media (max-width: 1240px) { .cs-main .pz-cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1040px) {
   .cs-body { grid-template-columns: minmax(0, 1fr); margin-top: 48px; border-top: 0; }
-  .cs-side { position: sticky; top: var(--nav-h, 65px); z-index: 20; margin-inline: -16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .cs-side { position: sticky; top: var(--nav-h, 65px); z-index: 20; padding: 0; border-right: 0; margin-inline: -16px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .cs-main { padding-left: 0; }
   .cs-main > section { scroll-margin-top: calc(var(--nav-h, 65px) + 48px); }
   .cs-bar { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; width: 100%; padding: 14px 16px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; }
