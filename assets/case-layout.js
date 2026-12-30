@@ -3,6 +3,7 @@
   // one list for every case study: add or reorder them here
   const cases = [
     ['case-prezent-ai-builder.html', 'Prezent AI builder'],
+    ['case-prezent-astrid-ai.html', 'Prezent Astrid AI'],
     ['case-formatting-preferences.html', 'Formatting preferences'],
     ['case-mic-inactivity.html', 'Microphone inactivity'],
     ['case-nikshay-dashboard.html', 'Nikshay dashboard'],
