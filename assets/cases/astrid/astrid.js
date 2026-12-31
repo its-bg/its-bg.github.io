@@ -5,6 +5,11 @@
   const press = (btns, k) => btns.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
   const seen = (el, fn, t = .35) => new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { threshold: t }).observe(el);
 
+  // focus outlines are for the Tab key only, so a click never leaves one behind
+  const kb = on => document.documentElement.classList.toggle('kb', on);
+  addEventListener('keydown', e => { if (e.key === 'Tab') kb(true); }, true);
+  addEventListener('pointerdown', () => kb(false), true);
+
   // the film plays while it is on screen, until someone pauses it
   all('.az-film').forEach(f => {
     const v = f.querySelector('video'), b = f.querySelector('button'); let held = still;

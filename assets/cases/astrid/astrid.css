@@ -71,7 +71,9 @@
 .az-tabs button i { font-style: normal; color: var(--ink-3); } .az-tabs button:hover { color: var(--ink); background: var(--panel); }
 .az-tabs button[aria-pressed="true"] { background: #043561; border-color: #043561; color: #fff; } .az-tabs button[aria-pressed="true"] i { color: #9fc3dd; }
 .az-proto figcaption { display: grid; } .az-proto .cp { grid-area: 1 / 1; display: grid; gap: 14px; align-content: start; } .az-proto .cp:not(.on) { display: none; } .az-proto .cp b { font-weight: 500; font-size: 18px; letter-spacing: -.02em; }
-.cs :is(.az-tabs, .az-dev, .az-film, .az-car, .az-chat, .az-sys) button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* outlines show only for people moving with the Tab key, never on a click */
+:root:not(.kb) :focus { outline: none; }
+.kb .cs :is(.az-tabs, .az-dev, .az-film, .az-car, .az-chat, .az-sys) button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* AI Builder: files flow in, get three things added, flow out */
 .az-builder svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; } .az-builder .tall { display: none; } .az-builder .tall text:not(.t) { font-size: 16px; }
@@ -137,13 +139,13 @@
 .az-split { margin: 0; display: grid; gap: 12px; } .az-split > div { position: relative; border-radius: 16px; overflow: hidden; border: 4px solid var(--frame); background: #fff; }
 .az-split img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; } .az-split img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--s)); }
 .az-split u { position: absolute; inset-block: 0; left: var(--s); width: 4px; margin-left: -2px; background: #043561; } .az-split u::after { content: "↔"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #043561; color: #fff; box-shadow: 0 0 0 3px #fff; text-decoration: none; }
-.az-split input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .az-split div:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.az-split input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .kb .az-split div:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
 .az-split .tg { position: absolute; bottom: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 1.5px solid #cf7d6f; background: #f8d9d2; color: #7d2a1d; } .az-split .tg.good { left: auto; right: 16px; border-color: #5fa57c; background: #d3ebdb; color: #174d2e; }
 
 /* expand: every screen opens large, and a before and after pair switches in the same spot */
 .az-xb { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -8px -11px -8px 0; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink-3); transition: color .25s; } .az-xb svg { width: 14px; height: 14px; } .az-xb:hover { color: var(--ink); }
 .az-fr figcaption .az-xb { margin-left: auto; } .az-shots figcaption:has(.az-xb) { position: relative; } .az-shots figcaption:has(.az-xb) b { padding-right: 36px; } .az-shots .az-xb { position: absolute; right: 0; top: 0; }
-.az-scr.xp { cursor: zoom-in; } .az-xb:focus-visible, .az-big button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.az-scr.xp { cursor: zoom-in; } .kb .az-xb:focus-visible, .kb .az-big button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .az-big { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px 28px; border: 0; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; } .az-big::backdrop { background: var(--bg); } html:has(.az-big[open]) { overflow: hidden; }
 .az-big .in { --w: min(100%, 1500px, (100dvh - 180px) * 1.6); display: grid; justify-items: center; align-content: center; gap: 16px; min-height: 100%; } .az-big .hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: var(--w); min-height: 44px; font-size: 17px; }
 .az-big .sw { display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--bg-2); } .az-big .hd button { min-height: 40px; padding: 6px 18px; border: 1.5px solid transparent; border-radius: 99px; background: none; color: var(--ink-2); font: inherit; font-size: 16px; } .az-big .hd button b { font-weight: 500; } .az-big .cl { display: flex; align-items: center; font-size: 16px; color: var(--ink-2); white-space: nowrap; } .az-big .hd .x { padding: 6px 0; border: 0; border-radius: 6px; color: var(--ink); } .az-big .hd .x:hover { text-decoration: underline; text-underline-offset: 4px; } .az-big .cl span { margin-right: 14px; padding-right: 14px; border-right: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); line-height: 18px; } @media (hover: none), (max-width: 760px) { .az-big .cl span { display: none; } }
