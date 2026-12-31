@@ -29,32 +29,39 @@
     }));
   });
 
-  // before and after: turns a side-by-side pair into one large screen with a switch, and lets each point zoom in
-  all('.az-pair[data-ba]').forEach(p => {
-    const figs = all('.az-fr', p), sw = document.createElement('div');
-    p.classList.add('ba'); sw.className = 'ba-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Choose the old or the new screen');
-    const resets = figs.map(f => {
-      const scr = f.querySelector('.az-scr'), zm = document.createElement('div'), marks = all('b', scr), items = all('.az-key li', f); let at = -1;
-      zm.className = 'zm'; zm.append(...scr.childNodes); scr.append(zm);
-      const zoom = k => {
-        at = k; scr.classList.toggle('near', k >= 0); press(btns, k);
-        if (k >= 0) zm.style.transformOrigin = marks[k].dataset.z || `${marks[k].style.left} ${marks[k].style.top}`;
-        zm.style.transform = k >= 0 ? `scale(${innerWidth < 760 ? 2.6 : 1.8})` : '';
-      };
-      const btns = items.map((li, i) => {
-        const b = document.createElement('button'), n = document.createElement('i'), t = document.createElement('span');
-        b.type = 'button'; n.className = 'mk'; n.textContent = i + 1; t.textContent = li.textContent; b.append(n, t); li.replaceChildren(b);
-        b.addEventListener('click', () => zoom(at === i ? -1 : i)); return b;
-      });
-      press(btns, -1); return () => zoom(-1);
+  // expand: opens any screen large, with a before and after switch when it belongs to a pair
+  const big = document.createElement('dialog'); let back;
+  big.className = 'az-big'; big.setAttribute('data-lenis-prevent', ''); document.querySelector('.cs').append(big);
+  big.addEventListener('close', () => { if (big.open) return; big.replaceChildren(); back?.focus({ preventScroll: true }); });
+  const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+  const title = f => { const c = f.querySelector('figcaption'); return (c.querySelector('b') || c.firstChild).textContent.trim(); };
+  const expand = (figs, k, from) => {
+    const views = figs.map(f => {
+      const scr = f.querySelector('.az-scr').cloneNode(true), key = f.querySelector('.az-key');
+      scr.classList.remove('xp'); scr.querySelector('img').loading = 'eager';
+      const v = make('div', f.classList.contains('bad') ? 'bad' : 'good', make('div', 'pan', scr));
+      if (key) v.append(key.cloneNode(true)); return v;
     });
-    const tabs = figs.map((f, i) => {
-      const b = document.createElement('button'), im = f.querySelector('img').cloneNode(), [a, c] = f.querySelector('figcaption').firstChild.textContent.split(': '), t = document.createElement('span'), h = document.createElement('b'), d = document.createElement('span');
-      im.alt = ''; h.textContent = a; d.textContent = c; t.append(h, d); b.type = 'button'; b.className = f.classList.contains('bad') ? 'bad' : 'good'; b.append(im, t);
-      b.addEventListener('click', () => show(i)); return b;
+    const tabs = figs.length < 2 ? [] : figs.map((f, i) => {
+      const [a, ...r] = title(f).split(':'), b = make('button', f.classList.contains('bad') ? 'bad' : 'good', make('b', '', a), make('span', '', ':' + r.join(':')));
+      b.type = 'button'; b.addEventListener('click', () => show(i)); return b;
     });
-    const show = k => { figs.forEach((f, i) => { f.hidden = i !== k; }); press(tabs, k); resets.forEach(r => r()); };
-    sw.append(...tabs); p.prepend(sw); show(0);
+    const show = i => { views.forEach((v, j) => v.classList.toggle('on', j === i)); press(tabs, i); };
+    const x = make('button', 'x', 'Close'); x.type = 'button'; x.addEventListener('click', () => big.close());
+    const sw = tabs.length ? make('div', 'sw', ...tabs) : make('p', '', title(figs[0]));
+    big.setAttribute('aria-label', title(figs[k]));
+    big.replaceChildren(make('div', 'in', make('div', 'hd', sw, x), make('div', 'st', ...views)));
+    big.onkeydown = e => { const d = { ArrowLeft: 0, ArrowRight: 1 }[e.key]; if (d !== undefined && tabs.length) { e.preventDefault(); show(d); tabs[d].focus(); } };
+    // on a phone the two screens scroll together, so the same part stays in view
+    const pans = all('.pan', big); pans.forEach(p => p.addEventListener('scroll', () => pans.forEach(q => { if (q !== p && Math.abs(q.scrollLeft - p.scrollLeft) > 1) q.scrollLeft = p.scrollLeft; })));
+    back = from; show(k); big.showModal(); (tabs[k] || x).focus();
+  };
+  all('.az-fr, .az-shots figure').forEach(f => {
+    const scr = f.querySelector('.az-scr:not(.crop):not(.photo)'), cap = f.querySelector('figcaption'); if (!scr || !cap) return;
+    const pair = f.closest('.az-pair'), figs = pair ? all('.az-fr', pair) : [f], b = make('button', 'az-xb');
+    b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>Expand';
+    b.setAttribute('aria-label', 'Expand ' + title(f)); scr.classList.add('xp');
+    [b, scr].forEach(e => e.addEventListener('click', () => expand(figs, figs.indexOf(f), b))); cap.append(b);
   });
 
   // design system: pick a colour, see where it works
