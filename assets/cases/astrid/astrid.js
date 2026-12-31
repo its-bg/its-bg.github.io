@@ -29,6 +29,34 @@
     }));
   });
 
+  // before and after: turns a side-by-side pair into one large screen with a switch, and lets each point zoom in
+  all('.az-pair[data-ba]').forEach(p => {
+    const figs = all('.az-fr', p), sw = document.createElement('div');
+    p.classList.add('ba'); sw.className = 'ba-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Choose the old or the new screen');
+    const resets = figs.map(f => {
+      const scr = f.querySelector('.az-scr'), zm = document.createElement('div'), marks = all('b', scr), items = all('.az-key li', f); let at = -1;
+      zm.className = 'zm'; zm.append(...scr.childNodes); scr.append(zm);
+      const zoom = k => {
+        at = k; scr.classList.toggle('near', k >= 0); press(btns, k);
+        if (k >= 0) zm.style.transformOrigin = marks[k].dataset.z || `${marks[k].style.left} ${marks[k].style.top}`;
+        zm.style.transform = k >= 0 ? `scale(${innerWidth < 760 ? 2.6 : 1.8})` : '';
+      };
+      const btns = items.map((li, i) => {
+        const b = document.createElement('button'), n = document.createElement('i'), t = document.createElement('span');
+        b.type = 'button'; n.className = 'mk'; n.textContent = i + 1; t.textContent = li.textContent; b.append(n, t); li.replaceChildren(b);
+        b.addEventListener('click', () => zoom(at === i ? -1 : i)); return b;
+      });
+      press(btns, -1); return () => zoom(-1);
+    });
+    const tabs = figs.map((f, i) => {
+      const b = document.createElement('button'), im = f.querySelector('img').cloneNode(), [a, c] = f.querySelector('figcaption').firstChild.textContent.split(': '), t = document.createElement('span'), h = document.createElement('b'), d = document.createElement('span');
+      im.alt = ''; h.textContent = a; d.textContent = c; t.append(h, d); b.type = 'button'; b.className = f.classList.contains('bad') ? 'bad' : 'good'; b.append(im, t);
+      b.addEventListener('click', () => show(i)); return b;
+    });
+    const show = k => { figs.forEach((f, i) => { f.hidden = i !== k; }); press(tabs, k); resets.forEach(r => r()); };
+    sw.append(...tabs); p.prepend(sw); show(0);
+  });
+
   // design system: pick a colour, see where it works
   all('[data-sys]').forEach(s => {
     const btns = all('.tk button', s), [name, use] = s.querySelector('.us').children;
