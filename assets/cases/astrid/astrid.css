@@ -219,4 +219,4 @@
 @media (prefers-reduced-motion: reduce) { .cs-main :is([class^="az-"], [class*=" az-"]) *, .cs-main :is([class^="az-"], [class*=" az-"]) *::after { animation: none !important; transition: none !important; } .az-builder .f { stroke-dasharray: none; stroke-width: 2; opacity: .5; } .az-sys .lb span { opacity: 1; } }
 
 /* less empty space between the contents list and the case study */
-@media (min-width: 1041px) { .cs-body { grid-template-columns: 216px minmax(0, 1fr); } .cs-side { padding-right: 16px; } .cs-main { padding-left: 28px; } }
+@media (min-width: 1041px) { .cs-body { grid-template-columns: 220px minmax(0, 1fr); } .cs-side { padding-right: 20px; } .cs-main { padding-left: 40px; } }
