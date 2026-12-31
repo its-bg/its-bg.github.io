@@ -64,6 +64,7 @@
 .pt-scene.post { background: #fff; }
 .pt .in { opacity: 0; transform: translate(calc(var(--dx, 0) * var(--u)), calc(var(--dy, 0) * var(--u))) scale(var(--sc, 1)); }
 [data-s="post"] .in { opacity: 1; transform: none; transition-duration: .7s, .5s; transition-delay: var(--d, 0s); }
+[data-s="post"] :is(.sel, .slide) { transition-duration: .7s, .5s, .35s, .35s, .35s; transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s; }
 .pt .slide { box-shadow: 0 0 0 1px rgba(10,20,50,.08); }
 .pt .slide.wide { top: calc(312.5 * var(--u)); height: calc(377 * var(--u)); }
 .pt .num { display: grid; place-items: center; font: 500 calc(12 * var(--u))/1 "Geist", sans-serif; letter-spacing: 0; color: #181d27; }
