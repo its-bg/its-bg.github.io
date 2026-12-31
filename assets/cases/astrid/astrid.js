@@ -38,6 +38,10 @@
   const big = document.createElement('dialog'); let back;
   big.className = 'az-big'; big.setAttribute('data-lenis-prevent', ''); document.querySelector('.cs').append(big);
   big.addEventListener('close', () => { if (big.open) return; big.replaceChildren(); back?.focus({ preventScroll: true }); });
+  // a click on the empty space around the screen closes it; a drag that only ends there does not
+  const empty = e => !e.target.closest('.az-scr, .az-key li, .sw, .cl, .hd p'); let out = false;
+  big.addEventListener('pointerdown', e => { out = empty(e); });
+  big.addEventListener('click', e => { if (out && empty(e)) big.close(); });
   const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
   const title = f => { const c = f.querySelector('figcaption'); return (c.querySelector('b') || c.firstChild).textContent.trim(); };
   const expand = (figs, k, from) => {
