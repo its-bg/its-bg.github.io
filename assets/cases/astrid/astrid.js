@@ -59,7 +59,7 @@
     const x = make('button', 'x', 'Close'); x.type = 'button'; x.addEventListener('click', () => big.close());
     const sw = tabs.length ? make('div', 'sw', ...tabs) : make('p', '', title(figs[0]));
     big.setAttribute('aria-label', title(figs[k]));
-    big.replaceChildren(make('div', 'in', make('div', 'hd', sw, make('div', 'cl', make('span', '', 'Click Esc to close.'), x)), make('div', 'st', ...views)));
+    big.replaceChildren(make('div', 'in', make('div', 'hd', sw, make('div', 'cl', make('span', '', 'Click Esc/Outside to close'), x)), make('div', 'st', ...views)));
     big.onkeydown = e => { const d = { ArrowLeft: 0, ArrowRight: 1 }[e.key]; if (d !== undefined && tabs.length) { e.preventDefault(); show(d); tabs[d].focus(); } };
     // on a phone the two screens scroll together, so the same part stays in view
     const pans = all('.pan', big); pans.forEach(p => p.addEventListener('scroll', () => pans.forEach(q => { if (q !== p && Math.abs(q.scrollLeft - p.scrollLeft) > 1) q.scrollLeft = p.scrollLeft; })));
