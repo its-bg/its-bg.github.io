@@ -14,11 +14,11 @@
 .cs .hero-fig { margin-top: 12px; }
 
 /* two columns */
-.cs-body { display: grid; grid-template-columns: 252px minmax(0, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
-.cs-side { position: relative; padding-right: 28px; border-right: 1px solid var(--line); }
+.cs-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
+.cs-side { position: relative; padding-right: 20px; border-right: 1px solid var(--line); }
 .cs-stick { position: sticky; top: var(--nav-h, 65px); max-height: calc(100svh - var(--nav-h, 65px)); overflow-y: auto; scrollbar-width: none; margin-left: -12px; padding-block: 32px 24px; }
 .cs-stick::-webkit-scrollbar { display: none; }
-.cs-main { padding-left: clamp(32px, 4vw, 56px); min-width: 0; }
+.cs-main { padding-left: 40px; min-width: 0; }
 
 /* contents list: no rules, the current section gets a soft highlight */
 .cs-toc .hd { display: block; padding: 0 12px 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
