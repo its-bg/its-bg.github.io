@@ -26,7 +26,11 @@
 .cs-toc a i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .cs-toc a:hover, .cs-toc a[aria-current], .cs-toc a[aria-current] i { color: var(--ink); }
 .cs-toc a[aria-current="true"] { background: var(--panel); }
-.cs-toc .sub { display: grid; margin: 2px 0 6px 24px; padding-left: 9px; border-left: 1.5px solid var(--line); }
+.cs-toc .sub { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .3s ease, opacity .2s, visibility .3s; }
+.cs-toc a[aria-current="true"] + .sub { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.cs-toc .sub > div { min-height: 0; overflow: hidden; margin-left: 24px; padding-left: 9px; border-left: 1.5px solid var(--line); }
+.cs-toc a[aria-current="true"] + .sub > div { margin-block: 2px 6px; }
+@media (prefers-reduced-motion: reduce) { .cs-toc .sub { transition: none; } }
 .cs-toc .sub a { display: block; padding: 5px 9px; font-size: 14px; color: var(--ink-3); }
 .cs-toc .sub a:hover, .cs-toc .sub a[aria-current] { color: var(--ink); background: none; }
 .cs-main [data-toc-sub] { scroll-margin-top: calc(var(--nav-h, 65px) + 40px); }

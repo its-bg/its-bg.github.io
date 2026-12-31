@@ -33,13 +33,13 @@
     list('more', 'Case studies', cases.map(([f, t], i) => [f, t, pad(i + 1), f.replace(/\.html$/, '') === here])),
   );
   const links = [...stick.querySelectorAll('.cs-toc:first-child > a')].slice(1);
-  // steps inside a section: headings with data-toc-sub are indented under it (an empty value ends the previous step)
+  // steps inside a section: headings with data-toc-sub are indented under it while it is the current one (an empty value ends the previous step)
   const steps = secs.map((s, i) => {
     const marks = [...s.querySelectorAll('[data-toc-sub]')].map(el => ({ el, text: el.dataset.tocSub }));
     if (!marks.length) return marks;
-    const box = document.createElement('div');
-    box.className = 'sub'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', s.dataset.toc);
-    marks.filter(m => m.text).forEach(m => { m.a = document.createElement('a'); m.a.href = '#' + m.el.id; m.a.textContent = m.text; box.append(m.a); });
+    const box = document.createElement('div'), inner = document.createElement('div');
+    box.className = 'sub'; box.append(inner); box.setAttribute('role', 'group'); box.setAttribute('aria-label', s.dataset.toc);
+    marks.filter(m => m.text).forEach(m => { m.a = document.createElement('a'); m.a.href = '#' + m.el.id; m.a.textContent = m.text; inner.append(m.a); });
     links[i].after(box);
     return marks;
   });
