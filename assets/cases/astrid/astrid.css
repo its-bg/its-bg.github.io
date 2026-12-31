@@ -222,3 +222,6 @@
 
 /* less empty space between the contents list and the case study */
 @media (min-width: 1041px) { .cs-body { grid-template-columns: 220px minmax(0, 1fr); } .cs-side { padding-right: 20px; } .cs-main { padding-left: 40px; } }
+
+/* the hero prototype from the first Prezent case study, flat like the other screens here (its own files are shared, so edit them there) */
+.az-pt .pt-panel { padding-bottom: 0; } .az-pt .pt-panel::before { display: none; } .az-pt .pt-win { background: var(--frame); box-shadow: none; }
