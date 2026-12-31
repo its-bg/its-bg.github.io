@@ -32,6 +32,17 @@
     list('', 'Contents', [['#top', (cases.find(([f]) => f.replace(/\.html$/, '') === here) || [])[1] || 'Overview', '↑'], ...secs.map((s, i) => ['#' + s.id, s.dataset.toc, pad(i)])]),
     list('more', 'Case studies', cases.map(([f, t], i) => [f, t, pad(i + 1), f.replace(/\.html$/, '') === here])),
   );
+  const links = [...stick.querySelectorAll('.cs-toc:first-child > a')].slice(1);
+  // steps inside a section: headings with data-toc-sub are indented under it (an empty value ends the previous step)
+  const steps = secs.map((s, i) => {
+    const marks = [...s.querySelectorAll('[data-toc-sub]')].map(el => ({ el, text: el.dataset.tocSub }));
+    if (!marks.length) return marks;
+    const box = document.createElement('div');
+    box.className = 'sub'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', s.dataset.toc);
+    marks.filter(m => m.text).forEach(m => { m.a = document.createElement('a'); m.a.href = '#' + m.el.id; m.a.textContent = m.text; box.append(m.a); });
+    links[i].after(box);
+    return marks;
+  });
   const bar = document.createElement('button');
   bar.type = 'button'; bar.className = 'cs-bar';
   bar.setAttribute('aria-expanded', 'false'); bar.setAttribute('aria-controls', stick.id);
@@ -49,7 +60,7 @@
     if (href[0] !== '#' || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); e.stopPropagation();
     const t = document.querySelector(href), bars = nav.offsetHeight + (bar.offsetHeight || 0);
-    const y = href === '#top' ? 0 : t.firstElementChild.getBoundingClientRect().top + scrollY - bars - 40;
+    const y = href === '#top' ? 0 : (t.matches('[data-toc]') ? t.firstElementChild : t).getBoundingClientRect().top + scrollY - bars - 40;
     history.replaceState(null, '', href === '#top' ? location.pathname : href);
     if (window.siteLenis) window.siteLenis.scrollTo(y, { duration: 1.2 });
     else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -57,13 +68,15 @@
   document.addEventListener('click', e => { if (!side.contains(e.target)) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) { open(false); bar.focus(); } });
 
-  const links = [...stick.querySelectorAll('.cs-toc:first-child a')].slice(1), nav = document.querySelector('body > nav');
-  let now = -1, queued = false;
+  const nav = document.querySelector('body > nav');
+  let now = -1, step = null, queued = false;
   const paint = () => {
     queued = false;
     const line = innerHeight * .35, tops = secs.map(s => s.getBoundingClientRect());
     let k = 0;
     tops.forEach((r, i) => { if (r.top <= line) k = i; });
+    const at = steps[k].filter(m => m.el.getBoundingClientRect().top <= line).pop(), a = (at && at.a) || null;
+    if (a !== step) { if (step) step.removeAttribute('aria-current'); if (a) a.setAttribute('aria-current', 'true'); step = a; }
     if (k === now) return;
     now = k;
     links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));

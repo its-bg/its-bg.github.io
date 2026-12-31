@@ -26,6 +26,9 @@
 .cs-toc a i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .cs-toc a:hover, .cs-toc a[aria-current], .cs-toc a[aria-current] i { color: var(--ink); }
 .cs-toc a[aria-current="true"] { background: var(--panel); }
+.cs-toc .sub { display: grid; margin: 2px 0 6px 24px; padding-left: 9px; border-left: 1.5px solid var(--line); }
+.cs-toc .sub a { display: block; padding: 5px 9px; font-size: 14px; color: var(--ink-3); }
+.cs-toc .sub a:hover, .cs-toc .sub a[aria-current] { color: var(--ink); background: none; }
 .cs-toc.more { margin-top: 28px; }
 .cs-toc.more .hd { font-size: 12px; padding-bottom: 6px; }
 .cs-toc.more a { padding-block: 5px; font-size: 13px; color: var(--ink-3); }
@@ -128,7 +131,7 @@
   .cs-bar[aria-expanded="true"] svg { transform: rotate(180deg); }
   .cs-stick { display: none; position: absolute; inset: 100% 0 auto; margin: 0; padding: 16px 4px 24px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(18,18,20,.35); max-height: calc(100svh - var(--nav-h, 65px) - 60px); }
   .cs-side.open .cs-stick { display: block; }
-  .cs-toc a { padding-block: 11px; } .cs-toc.more a { padding-block: 9px; }
+  .cs-toc a { padding-block: 11px; } .cs-toc .sub a { padding-block: 10px; } .cs-toc.more a { padding-block: 9px; }
 }
 @media (max-width: 760px) {
   .cs-facts, .cs-options, .cs-split, .cs-main :is(.pz-prio, .pz-cards, .pz-cards.c2, .pz-cards.c4, .pz-flow, .pz-nums) { grid-template-columns: minmax(0, 1fr); }
