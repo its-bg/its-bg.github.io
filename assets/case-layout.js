@@ -2,13 +2,14 @@
 (() => {
   // one list for every case study: add or reorder them here
   const cases = [
-    ['case-prezent-ai-builder.html', 'Prezent AI builder'],
     ['case-prezent-astrid-ai.html', 'Prezent Astrid AI'],
     ['case-formatting-preferences.html', 'Formatting preferences'],
     ['case-mic-inactivity.html', 'Microphone inactivity'],
     ['case-nikshay-dashboard.html', 'Nikshay dashboard'],
     ['case-spectra-modular-ui.html', 'Spectra modular UI'],
   ];
+  // archived: not listed anywhere on the site, but the page still opens from its own address
+  const archived = [['case-prezent-ai-builder.html', 'Prezent AI builder']];
   const side = document.querySelector('.cs-side'), secs = [...document.querySelectorAll('.cs-main > [data-toc]')];
   if (!side || !secs.length) return;
   const here = location.pathname.split('/').pop().replace(/\.html$/, '');
@@ -29,7 +30,7 @@
   const stick = document.createElement('div');
   stick.className = 'cs-stick'; stick.id = 'cs-contents';
   stick.append(
-    list('', 'Contents', [['#top', (cases.find(([f]) => f.replace(/\.html$/, '') === here) || [])[1] || 'Overview', '↑'], ...secs.map((s, i) => ['#' + s.id, s.dataset.toc, pad(i)])]),
+    list('', 'Contents', [['#top', ([...cases, ...archived].find(([f]) => f.replace(/\.html$/, '') === here) || [])[1] || 'Overview', '↑'], ...secs.map((s, i) => ['#' + s.id, s.dataset.toc, pad(i)])]),
     list('more', 'Case studies', cases.map(([f, t], i) => [f, t, pad(i + 1), f.replace(/\.html$/, '') === here])),
   );
   const links = [...stick.querySelectorAll('.cs-toc:first-child > a')].slice(1);

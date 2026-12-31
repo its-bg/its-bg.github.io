@@ -18,7 +18,7 @@ document.getElementById('theme')?.addEventListener('click', () => {
   try { localStorage.setItem('theme-v3', next); } catch (e) {}
 });
 
-// hover ticks (card metrics and toolkit only) + a silent burst on every press
+// hover ticks (toolkit only) + a silent burst on every press
 let actx = null;
 function wake() {
   if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
@@ -50,7 +50,7 @@ function burst(x, y) {
 }
 addEventListener('pointerdown', e => burst(e.clientX, e.clientY), { passive: true });
 
-// hover sounds: only on the metrics in the case cards and on the toolkit basket
+// hover sounds: only on the toolkit basket
 (() => {
   let last = 0;
   const hoverTick = (vol, freq) => {
@@ -61,7 +61,6 @@ addEventListener('pointerdown', e => burst(e.clientX, e.clientY), { passive: tru
     wake()?.then(() => { if (performance.now() - t0 < 150) tick(vol, freq); }).catch(() => {});
   };
   const on = (el, vol, freq) => el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !e.buttons) hoverTick(vol, freq); });
-  document.querySelectorAll('.case .metrics > div').forEach(el => on(el, .5, 1050));
   document.querySelectorAll('.basket').forEach(el => on(el, .5, 900));
   document.querySelectorAll('.basket .logo').forEach((el, i) => on(el, .4, 950 + i * 70));
   // silently unlock audio on the first click or key press
