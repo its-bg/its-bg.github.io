@@ -59,8 +59,8 @@
   all('.az-fr, .az-shots figure').forEach(f => {
     const scr = f.querySelector('.az-scr:not(.crop):not(.photo)'), cap = f.querySelector('figcaption'); if (!scr || !cap) return;
     const pair = f.closest('.az-pair'), figs = pair ? all('.az-fr', pair) : [f], b = make('button', 'az-xb');
-    b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>Expand';
-    b.setAttribute('aria-label', 'Expand ' + title(f)); scr.classList.add('xp');
+    b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>';
+    b.title = 'Expand'; b.setAttribute('aria-label', 'Expand ' + title(f)); scr.classList.add('xp');
     [b, scr].forEach(e => e.addEventListener('click', () => expand(figs, figs.indexOf(f), b))); cap.append(b);
   });
 
