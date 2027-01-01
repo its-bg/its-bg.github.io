@@ -69,8 +69,8 @@
 
 /* clickable prototypes from 1440 x 900 canvas frames, scaled by --k (protos.js) */
 .fr { display: grid; gap: 16px; margin: 0; }
-/* dark 6px frame, in the mic bar's colour, so each screen reads as a device mockup */
-.fr-view, .fp-opts img { border: 6px solid #003140; border-radius: 18px; }
+/* dark 4px frame, in the mic bar's colour, so each screen reads as a device mockup */
+.fr-view, .fp-opts img { border: 4px solid #003140; border-radius: 16px; }
 .fr-view { position: relative; box-sizing: content-box; aspect-ratio: 1440 / 900; overflow: hidden; background: #f0f4f5 padding-box; }
 .fr-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: hidden; transform-origin: 0 0; transform: scale(var(--k, .68)) translate(var(--cx, 0px), var(--cy, 0px)); font-family: Roboto, system-ui, sans-serif; line-height: normal; letter-spacing: 0; color: #1f2e33; }
 .fr-stage input::placeholder { color: #527784; opacity: 1; }
