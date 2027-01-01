@@ -91,3 +91,21 @@
 .fr-play { min-width: 76px; padding: 8px 14px; border: 1px solid var(--line); } .fr-play:hover { border-color: var(--ink); color: var(--ink); }
 @media (max-width: 640px) { .fr-view { aspect-ratio: 1.1; } .fr-stage { transition: transform .6s cubic-bezier(.4,0,.2,1); } .fr-hint { order: -1; flex-basis: 100%; } .fr-steps button { width: 40px; height: 40px; } .fr-play { min-height: 44px; margin-left: auto; } }
 @media (prefers-reduced-motion: reduce) { .fr-ring { animation: none; } .fr-stage, .fr-cursor { transition: none; } }
+/* before and after slider (protos.js): --at is the divider in the view, --cut the same spot inside the 800px window.
+   The range input is one thumb wider than the view, so the thumb's centre travels edge to edge. */
+.fr-ba { --at: 50%; --cut: 400px; --thumb: 56px; }
+.ba-win { position: absolute; left: 320px; top: 104px; width: 800px; height: 642px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 24px 70px rgba(0,0,0,.28); }
+.ba-win img { display: block; width: 800px; max-width: none; height: 642px; border: 0; border-radius: 0; margin: 0; }
+.ba-old { position: absolute; left: 0; top: 0; width: var(--cut); height: 100%; overflow: hidden; }
+.ba-tag { position: absolute; top: 16px; left: 16px; padding: 5px 12px; border-radius: 999px; background: #003140; color: #fff; font-size: 14px; line-height: 1.4; pointer-events: none; transition: opacity .2s; }
+.ba-tag.new { left: auto; right: 16px; }
+.fr-ba[data-end="before"] .ba-tag.new, .fr-ba[data-end="after"] .ba-tag:not(.new) { opacity: 0; }
+.ba-range { position: absolute; top: 0; left: calc(var(--thumb) / -2); width: calc(100% + var(--thumb)); height: 100%; margin: 0; padding: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.ba-range::-webkit-slider-runnable-track { height: 100%; }
+.ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 56px; height: 100%; }
+.ba-range::-moz-range-track { height: 100%; }
+.ba-range::-moz-range-thumb { width: 56px; height: 100%; border: 0; }
+.ba-bar { position: absolute; top: 0; bottom: 0; left: var(--at); width: 4px; margin-left: -2px; background: #003140; pointer-events: none; }
+.ba-bar svg { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; box-sizing: border-box; padding: 9px; border: 3px solid #fff; border-radius: 50%; background: #003140; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.ba-range:focus-visible + .ba-bar svg { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ba-tag { top: 9px; left: 9px; font-size: 13px; padding: 3px 10px; } .ba-tag.new { right: 9px; } }

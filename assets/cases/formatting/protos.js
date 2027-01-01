@@ -151,4 +151,31 @@
   };
 
   document.querySelectorAll('.fr[data-proto]').forEach((r) => ({ rules, inline, tabs })[r.dataset.proto](r));
+
+  /* 4. The solution: a slider that uncovers the old screen (left) or the new one (right).
+     It moves once by itself when it comes into view, to show that it can be dragged. */
+  document.querySelectorAll('[data-compare]').forEach((root) => {
+    const $ = (q) => root.querySelector(q), view = $('.fr-view'), stage = $('.fr-stage'), range = $('.ba-range');
+    let raf = 0;
+    const draw = () => {
+      const v = +range.value, x = small.matches ? 300 : 0, w = small.matches ? 840 : 1440; // on a phone, only the window
+      stage.style.setProperty('--k', view.clientWidth / w); stage.style.setProperty('--cx', -x + 'px');
+      root.style.setProperty('--at', v + '%');
+      root.style.setProperty('--cut', Math.max(0, Math.min(800, x + w * v / 100 - 320)) + 'px');
+      root.dataset.end = v > 88 ? 'before' : v < 12 ? 'after' : '';
+      range.setAttribute('aria-valuetext', v > 77 ? 'Before' : v < 23 ? 'After' : 'Half before, half after');
+    };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    range.addEventListener('input', () => { stop(); draw(); });
+    ['pointerdown', 'keydown', 'focus'].forEach((e) => range.addEventListener(e, () => { stop(); io.disconnect(); }));
+    new ResizeObserver(draw).observe(view);
+    const io = new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio < .6) return;
+      io.disconnect(); if (calm.matches) return;
+      let t0;
+      const tick = (t) => { t0 ??= t; const p = Math.min(1, (t - t0 - 400) / 2600); if (p > 0) { range.value = 50 + 22 * Math.sin(p * 2 * Math.PI); draw(); } raf = p < 1 ? requestAnimationFrame(tick) : 0; };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: [0, .6] });
+    io.observe(view); draw();
+  });
 })();
