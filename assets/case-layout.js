@@ -33,7 +33,7 @@
     list('', 'Contents', [['#top', ([...cases, ...archived].find(([f]) => f.replace(/\.html$/, '') === here) || [])[1] || 'Overview', '↑'], ...secs.map((s, i) => ['#' + s.id, s.dataset.toc, pad(i)])]),
     list('more', 'Case studies', cases.map(([f, t], i) => [f, t, pad(i + 1), f.replace(/\.html$/, '') === here])),
   );
-  // fold the list to a slim rail of numbers, so the case study gets the width (desktop only; remembered across case studies)
+  // fold the list to a slim rail of numbers, so the case study gets the width (desktop only; every page starts open)
   const body = side.parentElement, toc = stick.firstElementChild, fold = document.createElement('button');
   fold.type = 'button'; fold.className = 'cs-fold'; fold.setAttribute('aria-controls', stick.id);
   fold.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/><path class="ar" d="m16 9.5-2.5 2.5 2.5 2.5"/></svg>';
@@ -45,11 +45,9 @@
     toc.querySelectorAll(':scope > a').forEach(a => v ? a.title = a.lastElementChild.textContent : a.removeAttribute('title'));
   };
   let folded = false;
-  try { folded = localStorage.getItem('cs-contents') === 'folded'; } catch (e) {}
   setFold(folded);
   fold.addEventListener('click', () => {
     folded = !folded;
-    try { localStorage.setItem('cs-contents', folded ? 'folded' : 'open'); } catch (e) {}
     const change = () => {
       // keep whatever is being read in the same place while the page reflows
       const mark = [...document.querySelectorAll('.cs-main > section > *, .cs-main > section > .pz-feat > *')].filter(el => el.getBoundingClientRect().bottom > innerHeight * .3)[0];
