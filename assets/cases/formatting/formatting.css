@@ -48,8 +48,7 @@
 .fp-opts header .mono { font-size: 13px; color: var(--bad); } .fp-opts .chosen header .mono { color: var(--good); }
 .fp-opts h3 { font-size: 26px; font-weight: 500; letter-spacing: -.035em; line-height: 1.2; }
 .fp-opts p { max-width: 62ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-.fp-opts img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
-.fp-opts img.win { max-width: 720px; border-radius: 12px; }
+.fp-opts img { display: block; box-sizing: border-box; width: 100%; height: auto; }
 @media (max-width: 760px) { .fp-ex { grid-template-columns: minmax(0, 1fr); } .fp-c.wide { grid-column: auto; } .fp-video button span { left: 14px; bottom: 14px; padding: 11px 16px 11px 13px; font-size: 15px; } .fp-opts { gap: 48px; } }
 
 /* support tickets: set as text so they stay readable in two columns */
@@ -70,7 +69,9 @@
 
 /* clickable prototypes from 1440 x 900 canvas frames, scaled by --k (protos.js) */
 .fr { display: grid; gap: 16px; margin: 0; }
-.fr-view { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #f0f4f5 padding-box; }
+/* dark 6px frame, in the mic bar's colour, so each screen reads as a device mockup */
+.fr-view, .fp-opts img { border: 6px solid #003140; border-radius: 18px; }
+.fr-view { position: relative; box-sizing: content-box; aspect-ratio: 1440 / 900; overflow: hidden; background: #f0f4f5 padding-box; }
 .fr-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: hidden; transform-origin: 0 0; transform: scale(var(--k, .68)) translate(var(--cx, 0px), var(--cy, 0px)); font-family: Roboto, system-ui, sans-serif; line-height: normal; letter-spacing: 0; color: #1f2e33; }
 .fr-stage input::placeholder { color: #527784; opacity: 1; }
 .fr-stage button:disabled { cursor: default !important; }
