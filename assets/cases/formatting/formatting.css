@@ -1,0 +1,24 @@
+/* Formatting preferences: the dictation example at the top and the four iteration steps. Red is before, green is after. */
+.cs { --bad: #96382a; --bad-bg: #f9e4df; --bad-line: #dea297; --good: #22613d; --good-bg: #deeee3; --good-line: #92c0a3; }
+:root[data-theme="dark"] .cs { --bad: #f2ac9d; --bad-bg: #351d19; --bad-line: #7a4338; --good: #93d3aa; --good-bg: #152c1f; --good-line: #35694a; }
+.fp-demo { display: grid; gap: 16px; margin-top: 20px; }
+.fp-demo .mono { display: block; margin-bottom: 12px; font-size: 14px; }
+.fp-said { padding: 4px 0 8px; max-width: 68ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); }
+.fp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fp-pair > div { padding: clamp(22px, 2.6vw, 36px); border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+.fp-pair p { font-size: clamp(20px, 2vw, 27px); line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
+.fp-pair .bad .mono { color: var(--bad); } .fp-pair .good .mono { color: var(--good); }
+.fp-pair mark { padding: .06em .28em; border-radius: 8px; color: var(--bad); background: var(--bad-bg); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fp-pair .good mark { color: var(--good); background: var(--good-bg); }
+.fp-note { color: var(--ink-3); font-size: 14px; }
+.cs .fp-demo + .hero-fig { margin-top: 32px; }
+
+.fp-steps { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 24px; }
+.fp-steps li { display: grid; gap: 10px; align-content: start; }
+.fp-steps img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1.254; object-fit: cover; object-position: 0 0; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+.fp-steps h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+.fp-steps h3 i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 13px; font-weight: 600; font-style: normal; letter-spacing: 0; }
+.fp-steps .final h3 i { border-color: var(--good-line); background: var(--good-bg); color: var(--good); }
+.fp-steps p { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.fp-steps .to { color: var(--ink); } .fp-steps .to b { font-weight: 500; } .fp-steps .final .to { color: var(--good); }
+@media (max-width: 760px) { .fp-pair, .fp-steps { grid-template-columns: minmax(0, 1fr); } .fp-steps { gap: 40px; } }

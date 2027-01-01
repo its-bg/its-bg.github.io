@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formatting preferences that cut tickets by 80% · Naveen Kumar BG</title>
-<meta name="description" content="How I designed built-in formatting preferences for Augnito Spectra that cut formatting-related support tickets by 80%.">
+<title>Formatting preferences that cut tickets by 78% · Naveen Kumar BG</title>
+<meta name="description" content="How I designed built-in formatting preferences for Augnito Spectra that cut formatting-related support tickets by 78%.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
 <script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="assets/site.css?v=42">
 <link rel="stylesheet" href="assets/case-layout.css?v=9">
+<link rel="stylesheet" href="assets/cases/formatting/formatting.css?v=1">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -42,7 +43,7 @@
   <header class="page-head">
     <a class="back rv" href="work.html">← All work</a>
     <div class="top mono rv"><span class="chip">Augnito.ai</span></div>
-    <h1 data-split>Formatting preferences that cut tickets by 80%</h1>
+    <h1 data-split>Formatting preferences that cut tickets by 78%</h1>
     <p class="lede-lg rv">Improving the quality of dictated reports with newly designed formatting preferences in Augnito Spectra.</p>
     <ul class="cs-tags rv" aria-label="Topics"><li>Healthtech</li><li>B2B SaaS</li><li>Windows and Chrome</li></ul>
   </header>
@@ -54,6 +55,15 @@
     <div><dt>Platforms</dt><dd>Windows app and Chrome plugin</dd></div>
   </dl>
 
+  <section class="fp-demo rv" aria-label="The same dictation before and after formatting preferences">
+    <p class="fp-said"><span class="mono">The doctor says</span>“Three days ago the pain started in the left leg. Temperature is ninety-nine point two degrees Fahrenheit. Dosage was set to fifty milligrams per day.”</p>
+    <div class="fp-pair">
+      <div class="bad"><span class="mono">Before: fixed by hand, report after report</span><p><mark>Three</mark> days ago the pain started in the left leg. Temperature is <mark>99.2 degree fahrenheit</mark>. Dosage was set to <mark>fifty mg</mark> per day.</p></div>
+      <div class="good"><span class="mono">After: set once, right every time</span><p><mark>3</mark> days ago the pain started in the left leg. Temperature is <mark>99.2°F</mark>. Dosage was set to <mark>50 mg</mark> per day.</p></div>
+    </div>
+    <p class="fp-note">An illustrative sentence. Every doctor can choose the format they want.</p>
+  </section>
+
   <figure class="fig hero-fig rv"><img src="assets/cases/formatting/hd/cover.png" width="2144" height="916" alt="Spectra's new Formatting settings with Preferences and Custom rules tabs" loading="eager"></figure>
 
   <div class="cs-body">
@@ -61,8 +71,8 @@
   <div class="cs-main">
   <section class="pz" id="summary" data-toc="TLDR">
     <header class="pz-head rv"><span class="label mono">00 · TLDR</span><h2>The short version</h2></header>
-    <div class="pz-cards c3 big long rv"><div><span class="mono">Problem</span><p>Doctors were spending extra time fixing the formatting of dictated reports, and the only fix was a manual, one-rule-at-a-time workaround. Hospitals started to question Augnito’s accuracy, and some doctors stopped using it.</p></div><div><span class="mono">What I did</span><p>As the sole designer, I analysed support tickets, the existing solution, competitors and thousands of user-written rules, then designed built-in formatting preferences grouped into 7 categories, while keeping every existing custom rule working.</p></div><div><span class="mono">Result</span><p>Formatting-related support tickets dropped by 80%.</p></div></div>
-    <div class="outcomes rv"><div><b>−80%</b><span>formatting-related support tickets</span></div><div><b>~60%</b><span>of users relied on hand-written rules before</span></div><div><b>7</b><span>built-in formatting categories</span></div></div>
+    <div class="pz-cards c3 big long rv"><div><span class="mono">Problem</span><p>Doctors were spending extra time fixing the formatting of dictated reports, and the only fix was a manual, one-rule-at-a-time workaround. Hospitals started to question Augnito’s accuracy, and some doctors stopped using it.</p></div><div><span class="mono">What I did</span><p>As the sole designer, I analysed support tickets, the existing solution, competitors and thousands of user-written rules, then designed built-in formatting preferences grouped into 7 categories, while keeping every existing custom rule working.</p></div><div><span class="mono">Result</span><p>Formatting-related support tickets dropped by 78%.</p></div></div>
+    <div class="outcomes rv"><div><b>−78%</b><span>formatting-related support tickets</span></div><div><b>~60%</b><span>of users relied on hand-written rules before</span></div><div><b>7</b><span>built-in formatting categories</span></div></div>
   </section>
 
   <section class="pz" id="problem" data-toc="The problem">
@@ -112,8 +122,13 @@
   </section>
 
   <section class="pz" id="iterations" data-toc="Iterations">
-    <header class="pz-head rv"><span class="label mono">05 · Iterations</span><h2>Refining layout, <span class="serif">grouping and options</span></h2><p>I iterated on layout, grouping and how options are shown. Iterations were reviewed with Product and Engineering and checked through internal QA before release. The design wasn’t tested with doctors before shipping.</p></header>
-    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/iterations.png" width="2750" height="1020" alt="Iterations of the Formatting settings screen" loading="lazy"></figure>
+    <header class="pz-head rv"><span class="label mono">05 · Iterations</span><h2>Four steps <span class="serif">to the final layout</span></h2><p>I went through about ten versions of this screen. These four show what changed and why. Each round was reviewed with Product and Engineering and checked through internal QA. The design wasn’t tested with doctors before shipping.</p></header>
+    <ol class="fp-steps">
+      <li class="rv"><img src="assets/cases/formatting/step-1.webp" width="848" height="713" alt="Version with a radio button for every formatting option" loading="lazy"><h3><i>1</i>Radio buttons</h3><p>Every option was visible, written as a real phrase. But five settings filled the whole screen, and there were seven categories to fit.</p><p class="to"><b>So I</b> looked for a way to shorten the page.</p></li>
+      <li class="rv"><img src="assets/cases/formatting/step-2.webp" width="513" height="431" alt="Version with seven collapsed categories" loading="lazy"><h3><i>2</i>Collapsed categories</h3><p>All seven categories fit on one screen. But doctors couldn’t see what was set without opening each one.</p><p class="to"><b>So I</b> opened the categories up and made each setting smaller.</p></li>
+      <li class="rv"><img src="assets/cases/formatting/step-3.webp" width="542" height="432" alt="Version with dropdowns, examples inside the labels and a floating View examples button" loading="lazy"><h3><i>3</i>Dropdowns with examples inside</h3><p>One line per setting, with the current choice always in view. But the examples crowded the labels, and the floating “View examples” button covered the settings.</p><p class="to"><b>So I</b> moved the examples out of the dropdowns.</p></li>
+      <li class="rv final"><img src="assets/cases/formatting/step-4.webp" width="1120" height="898" alt="Final version with short dropdown labels, an Examples link per category and a Custom rules tab" loading="lazy"><h3><i>4</i>Short labels, examples one click away</h3><p>Dropdowns say only what they do. Each category has its own Examples link, and Custom rules sit in the next tab.</p><p class="to"><b>Shipped.</b></p></li>
+    </ol>
   </section>
 
   <section class="pz" id="solution" data-toc="The solution">
@@ -136,7 +151,7 @@
 
   <section class="pz cs-result" id="results" data-toc="The result">
     <header class="pz-head rv"><span class="label mono">07 · The result</span><h2>A robust, <span class="serif">scalable solution</span></h2></header>
-    <div class="cs-split rv"><div class="pz-nums"><div><b>−80%</b><span>formatting-related support tickets</span></div></div><ul class="cs-list"><li>Formatting-related ASR tickets dropped within the first month of release and kept declining over the following months as more users adopted formatting preferences.</li><li>Adoption grew steadily, with a large share of active users setting up their formatting within the first few months.</li><li>The release resolved multiple open formatting tickets and reduced repeat escalations caused by recurring issues.</li></ul></div>
+    <div class="cs-split rv"><div class="pz-nums"><div><b>−78%</b><span>formatting-related support tickets</span></div></div><ul class="cs-list"><li>Formatting-related ASR tickets dropped within the first month of release and kept declining over the following months as more users adopted formatting preferences.</li><li>Adoption grew steadily, with a large share of active users setting up their formatting within the first few months.</li><li>The release resolved multiple open formatting tickets and reduced repeat escalations caused by recurring issues.</li></ul></div>
     <div class="pz-cards c2 plain rv"><div><b>For doctors</b><ul class="cs-list"><li>Reduced the pain of manual editing after dictation.</li><li>Helped doctors complete reports more efficiently.</li></ul></div><div><b>For the business</b><ul class="cs-list"><li>Reduced formatting-related escalations.</li><li>Restored trust among enterprise customers.</li><li>Helped prevent churn caused by perceived accuracy issues.</li><li>Reduced the operational burden on support and engineering.</li></ul></div></div>
   </section>
 
