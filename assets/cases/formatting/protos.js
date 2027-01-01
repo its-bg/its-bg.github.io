@@ -1,4 +1,5 @@
-/* Clickable prototypes built from 1440 x 900 frames: the old way to add a rule, and the inline fix (option 1).
+/* Clickable prototypes built from 1440 x 900 frames: the old way to add a rule, the inline fix (option 1)
+   and the two Formatting tabs (option 3).
    Each plays itself while on screen. A click inside hands control to the visitor. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 640px)');
@@ -35,7 +36,8 @@
       if (!auto || !seen || document.hidden) return;
       const t = (ms, f) => timers.push(setTimeout(f, ms)), s = steps[n], at = s.at && s.at();
       if (!at) return t(4200, () => { move(rest); jump(0); });
-      t(700, () => move(at)); t(1750, () => cursor.classList.add('press')); t(1950, () => s.next());
+      const h = s.hold || 0; // extra reading time
+      t(700 + h, () => move(at)); t(1750 + h, () => cursor.classList.add('press')); t(1950 + h, () => s.next());
     };
     view.addEventListener('click', (e) => {
       auto = false;
@@ -132,5 +134,21 @@
     p.paint();
   };
 
-  document.querySelectorAll('.fr[data-proto]').forEach((r) => ({ rules, inline })[r.dataset.proto](r));
+  /* 3. Option 3: the Preferences tab, then the Custom rules tab */
+  const tabs = (root) => {
+    const all = (q) => [...root.querySelectorAll(q)], btn = all('[data-a]'), cam = [530, 94, 600];
+    const p = proto(root, {
+      rest: [980, 520], jump: (i) => p.go(i),
+      steps: [
+        { say: 'Preferences come first. Click Custom rules to switch.', cam, tap: true, hold: 1600, at: () => p.at(btn[1]), next: () => p.go(1), focus: () => btn[1] },
+        { say: 'Every rule doctors had already added stays here, in its own tab.', cam, focus: () => btn[0] },
+      ],
+      show: (n) => { all('[data-if]').forEach((d, i) => { d.hidden = i !== n; }); btn.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); },
+      click: (e, key) => { const b = e.target.closest('[data-a]'); if (b) { p.go(+b.dataset.a); if (key) b.focus({ preventScroll: true }); } return !!b; },
+      escape: () => {},
+    });
+    p.paint();
+  };
+
+  document.querySelectorAll('.fr[data-proto]').forEach((r) => ({ rules, inline, tabs })[r.dataset.proto](r));
 })();
