@@ -40,6 +40,22 @@
 .cs-toc.more a:hover, .cs-toc.more a[aria-current] { color: var(--ink); }
 .cs-bar { display: none; }
 
+/* the list folds to a rail of numbers, and the case study takes the width */
+.cs-toc { position: relative; }
+.cs-fold { position: absolute; right: 2px; top: -8px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink-3); cursor: pointer; transition: color .2s, background .2s; }
+.cs-fold:hover { color: var(--ink); background: var(--panel); }
+.cs-fold svg { width: 20px; height: 20px; }
+@media (min-width: 1041px) {
+  .cs-body.folded { grid-template-columns: 52px minmax(0, 1fr); }
+  .folded .cs-side { padding-right: 12px; }
+  .folded .cs-main { padding-left: 32px; }
+  .folded .cs-fold { position: static; margin: -8px auto 6px; } .folded .cs-fold .ar { transform: scaleX(-1); transform-origin: 14.75px 0; }
+  .folded .cs-toc .hd, .folded .cs-toc .sub, .folded .cs-toc.more { display: none; }
+  .folded .cs-toc a { grid-template-columns: 1fr; padding-inline: 0; text-align: center; }
+  .folded .cs-toc a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+::view-transition-group(root) { animation-duration: .25s; }
+
 /* sections */
 .cs-main > section { --gap: clamp(56px, 6vw, 88px); padding-block: var(--gap); display: grid; gap: clamp(28px, 3vw, 40px); scroll-margin-top: var(--nav-h, 65px); }
 .cs-main > section:first-child { padding-top: 40px; }
@@ -127,6 +143,7 @@
 
 @media (max-width: 1240px) { .cs-main .pz-cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1040px) {
+  .cs-fold { display: none; }
   .cs-body { grid-template-columns: minmax(0, 1fr); margin-top: 48px; border-top: 0; }
   .cs-side { position: sticky; top: var(--nav-h, 65px); z-index: 20; padding: 0; border-right: 0; margin-inline: -16px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .cs-main { padding-left: 0; }
