@@ -67,3 +67,26 @@
 /* screens without the grey panel, at the full column width */
 .cs-main .fp-wide { gap: 14px; }
 .fp-wide img { box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; }
+
+/* the old way to add a rule: one prototype from five 1440 x 900 frames, scaled by --k (rules-proto.js) */
+.fr { display: grid; gap: 16px; margin: 0; }
+.fr-view { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #6fa6b2; }
+.fr-stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: hidden; transform-origin: 0 0; transform: scale(var(--k, .68)) translate(var(--cx, 0px), var(--cy, 0px)); font-family: Roboto, system-ui, sans-serif; line-height: normal; letter-spacing: 0; color: #1f2e33; }
+.fr-stage input::placeholder { color: #527784; opacity: 1; }
+.fr-stage button:disabled { cursor: default !important; }
+.fr-stage :is(button, input):focus-visible { outline: 2px solid #1b7a98; outline-offset: 1px; }
+.fr-ring, .fr-cursor { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; }
+.fr-ring { width: 44px; height: 44px; margin: -22px; border-radius: 50%; border: 3px solid #e07a1f; animation: fr-ring 1.6s ease-out infinite; }
+.fr-cursor { width: 34px; height: 48px; transition: transform .8s cubic-bezier(.5,.05,.2,1); }
+.fr-cursor svg { display: block; width: 100%; fill: #fff; stroke: #1f2e33; stroke-width: 1.3; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); transition: scale .14s; transform-origin: 10% 5%; }
+.fr-cursor.press svg { scale: .8; }
+.fr[data-auto="1"] .fr-ring, .fr[data-auto="0"] .fr-cursor, .fr[data-at="4"] :is(.fr-ring, .fr-cursor) { display: none; }
+@keyframes fr-ring { from { scale: .6; opacity: 1; } to { scale: 1.35; opacity: 0; } }
+.fr figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; color: var(--ink-2); }
+.fr-steps { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.fr-steps button, .fr-play { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 14px; border-radius: 999px; cursor: pointer; }
+.fr-steps button { width: 32px; height: 32px; } .fr-steps button[aria-current] { background: var(--ink); color: var(--bg); }
+.fr-hint { flex: 1; min-width: 200px; }
+.fr-play { min-width: 76px; padding: 8px 14px; border: 1px solid var(--line); } .fr-play:hover { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 640px) { .fr-view { aspect-ratio: 1.1; } .fr-stage { transition: transform .6s cubic-bezier(.4,0,.2,1); } .fr-hint { order: -1; flex-basis: 100%; } .fr-steps button { width: 40px; height: 40px; } .fr-play { min-height: 44px; margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { .fr-ring { animation: none; } .fr-stage, .fr-cursor { transition: none; } }
