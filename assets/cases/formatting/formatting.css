@@ -51,3 +51,7 @@
 .fp-opts img { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
 .fp-opts img.win { max-width: 720px; border-radius: 12px; }
 @media (max-width: 760px) { .fp-ex { grid-template-columns: minmax(0, 1fr); } .fp-c.wide { grid-column: auto; } .fp-video button span { left: 14px; bottom: 14px; padding: 11px 16px 11px 13px; font-size: 15px; } .fp-opts { gap: 48px; } }
+
+/* support tickets: full width and no panel, so they can be read */
+.cs-main .fp-tickets { gap: 14px; }
+.fp-tickets img { box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }

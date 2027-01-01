@@ -11,7 +11,7 @@
 <script>var t="light";try{t=localStorage.getItem("theme-v3")||"light"}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="assets/site.css?v=42">
 <link rel="stylesheet" href="assets/case-layout.css?v=9">
-<link rel="stylesheet" href="assets/cases/formatting/formatting.css?v=2">
+<link rel="stylesheet" href="assets/cases/formatting/formatting.css?v=3">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -105,7 +105,16 @@
   <section class="pz" id="research" data-toc="Research">
     <header class="pz-head rv"><span class="label mono">04 · Research</span><h2>Four ways <span class="serif">to find the cause</span></h2></header>
     <div class="pz-feat"><div class="rv"><span class="n mono">4.1</span><h3>Support ticket analysis</h3><p>To understand the types of formatting issues, I analysed support tickets raised by CSMs and identified recurring patterns that pointed to underlying UX and configuration gaps.</p></div>
-    <figure class="fig cs-shot rv"><img src="assets/cases/formatting/hd/tickets-marked.png" width="2302" height="1512" alt="Support tickets about formatting issues, with names and IDs blurred" loading="lazy"><figcaption>A sample of formatting tickets. Doctor names, hospital names and account IDs are blurred. The lines mark what doctors were asking for.</figcaption></figure>
+    <figure class="fig fp-tickets rv">
+      <img src="assets/cases/formatting/ticket-1.webp" width="1095" height="331" alt="Ticket about abbreviations and slashes that an eye hospital wants written as dictated" loading="lazy">
+      <img src="assets/cases/formatting/ticket-2.webp" width="1095" height="267" alt="Ticket about misrecognitions and dosage frequency for an endocrinologist" loading="lazy">
+      <img src="assets/cases/formatting/ticket-3.webp" width="1095" height="175" alt="Ticket asking to keep dose frequencies as words in the Middle East" loading="lazy">
+      <img src="assets/cases/formatting/ticket-4.webp" width="1095" height="181" alt="Ticket asking to capitalise the first letter after a hyphen" loading="lazy">
+      <img src="assets/cases/formatting/ticket-5.webp" width="1095" height="156" alt="Ticket about dates and special characters written as words instead of symbols" loading="lazy">
+      <img src="assets/cases/formatting/ticket-6.webp" width="1095" height="144" alt="Ticket about twenty twenty four being written as 2020 four" loading="lazy">
+      <img src="assets/cases/formatting/ticket-7.webp" width="1095" height="153" alt="Ticket about wrong formats in medicine ordering" loading="lazy">
+      <img src="assets/cases/formatting/ticket-8.webp" width="1095" height="174" alt="Ticket asking to remove frequency abbreviations for one hospital" loading="lazy">
+    <figcaption>A sample of formatting tickets. Doctor names, hospital names and account IDs are blurred. The lines mark what doctors were asking for.</figcaption></figure>
     <div class="pz-cards c2 plain rv"><div><b>High frequency of formatting mismatches</b><p>Dates, dosage formats, special characters and capitalisation, repeated across hospitals and regions.</p></div><div><b>Doctor-specific preferences handled reactively</b><p>Custom fixes were applied per doctor or hospital, with no scalable way for users to configure preferences themselves.</p></div><div><b>Reduced trust in accuracy</b><p>Doctors and IT teams questioned accuracy, and a few users stopped using the product altogether.</p></div><div><b>Operational burden on support and engineering</b><p>Developers made repeated manual interventions, and fixes were applied only after tickets were raised.</p></div></div>
     </div>
     <div class="pz-feat"><div class="rv"><span class="n mono">4.2</span><h3>Evaluating the existing formatting rules</h3><p>Doctors reached formatting rules through Tools → Formatting rules, where they could see a list of rules and add a new one.</p></div>
